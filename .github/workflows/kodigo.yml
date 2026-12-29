@@ -4,6 +4,9 @@ name: KODIGO REMOTO Windows
     branches:
     - kodigo
   workflow_dispatch: null
+concurrency:
+  group: kodigo-windows
+  cancel-in-progress: true
 permissions:
   contents: read
 env:
@@ -204,11 +207,30 @@ jobs:
         sed -i '/dpiAware/d' res/manifest.xml
         pushd ./libs/portable
         pip3 install -r requirements.txt
-        python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+        # El instalador espera que el programa se llame igual que la app (<APP_NAME>.exe).
+        mv ../../rustdesk/rustdesk.exe ../../rustdesk/KODIGO-REMOTO.exe
+        python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/KODIGO-REMOTO.exe
         popd
         mkdir -p ./SignOutput
         mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/KODIGO-REMOTO.exe
+    - name: Probar instalacion
+      shell: pwsh
+      timeout-minutes: 6
+      run: |
+        Start-Process ./SignOutput/KODIGO-REMOTO.exe -ArgumentList '--silent-install'
+        $exe = 'C:\Program Files\KODIGO-REMOTO\KODIGO-REMOTO.exe'
+        foreach ($i in 1..40) {
+          Start-Sleep -Seconds 5
+          $svc = Get-Service 'KODIGO-REMOTO' -ErrorAction SilentlyContinue
+          if ((Test-Path $exe) -and $svc.Status -eq 'Running') { break }
+        }
+        Get-ChildItem 'C:\Program Files\KODIGO-REMOTO' -ErrorAction SilentlyContinue | Format-Table Name, Length
+        Get-Service 'KODIGO-REMOTO' -ErrorAction SilentlyContinue | Format-List Name, Status
+        if (-not (Test-Path $exe)) { throw 'La instalacion no dejo KODIGO-REMOTO.exe' }
+        if ((Get-Service 'KODIGO-REMOTO').Status -ne 'Running') { throw 'El servicio no arranco' }
+        Write-Host 'Instalacion correcta'
     - name: Subir instalador
+      if: ${{ !cancelled() }}
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
         name: KODIGO-REMOTO
