@@ -1,0 +1,23 @@
+name: e2e-lc-x11
+on:
+  push:
+    branches: ['e2e/lc-x11-c6']
+permissions: { contents: read }
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [ {s: c1, os: ubuntu-24.04}, {s: c3, os: ubuntu-24.04} ]
+    name: ${{ matrix.s }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set +e
+          bash files/${{ matrix.s }}.sh 2>&1 | tee result.txt
+          mkdir -p up; tar cz out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.s }}', path: up, retention-days: 3 }
