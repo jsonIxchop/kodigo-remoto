@@ -1,0 +1,6 @@
+. $HOME/w/src/files/lib.sh; guest gnome-shell; for v in 1.2.2 nightly; do get $v x86_64.deb; done; sleep 2
+xs gnome-shell 'gsettings set org.gnome.desktop.session idle-delay 0; gsettings set org.gnome.desktop.screensaver lock-enabled false'; xs gnome-shell 'xdpyinfo | grep -E "dimensions|RANDR|MIT-SHM|depth of root"; xrandr | head -3; xrandr --listmonitors'; vm 'grep -E "LoadModule|Using|fbdev|vesa|modeset" /var/log/Xorg.0.log /home/alice/.local/share/xorg/Xorg.0.log 2>/dev/null | cut -d: -f2- | tail -12'
+xbg gnome-shell 'gnome-terminal --geometry 60x15+300+200 -- bash -c "while :; do cat >> /tmp/typed; done"'; sleep 5
+for V in 1.2.2 nightly; do echo; echo "################ $V"; vm "export DEBIAN_FRONTEND=noninteractive; rm -f /tmp/typed; apt-get install -yq --allow-downgrades /root/$V.deb > /tmp/rd.log 2>&1; echo install=\$?; systemctl restart rustdesk"; sleep 8; opt "" 12
+for n in 1 2 3; do echo "# connection $n"; (sleep 9; shot $V-5661-$n) & py clicks.py $V-5661-$n; wait; vm 'ps -eo user,pid,args | grep "[r]ustdesk --" | cut -c1-90; cat /tmp/typed | tail -1'; done
+vm 'journalctl -b --since "-3min" --no-pager | grep -iE "segfault|dumped|signal|panic" | tail -5 | cut -c1-220; ls /var/crash 2>/dev/null'; rlogs 6; done
