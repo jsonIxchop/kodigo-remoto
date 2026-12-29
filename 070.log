@@ -1,0 +1,35 @@
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+[2026-12-29 03:08:09.425919 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-29 03:08:09.469276 +00:00] INFO [src/server/wayland.rs:467] update mouse resolution: (0, 2560), (0, 800)
+[2026-12-29 03:08:09.844975 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {"session_handle": Variant("/org/freedesktop/portal/deskt
+[2026-12-29 03:08:09.847680 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {} }, message: Message { Type: Signal, Path: "/org/freede
+[2026-12-29 03:11:10.033848 +00:00] ERROR [src/server/wayland.rs:119] Wayland portal handshake failed: wl-stage:start:no-response:
+[2026-12-29 03:11:10.045855 +00:00] INFO [src/server/wayland.rs:467] update mouse resolution: (0, 2560), (0, 800)
+[2026-12-29 03:11:10.059832 +00:00] INFO [src/server/wayland.rs:467] update mouse resolution: (0, 2560), (0, 800)
+[2026-12-29 03:11:10.071896 +00:00] INFO [src/server/wayland.rs:467] update mouse resolution: (0, 2560), (0, 800)
+[2026-12-29 03:11:10.428013 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {"session_handle": Variant("/org/freedesktop/portal/deskt
+[2026-12-29 03:11:10.429517 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {} }, message: Message { Type: Signal, Path: "/org/freede
+[2026-12-29 03:14:10.643894 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {"session_handle": Variant("/org/freedesktop/portal/deskt
+[2026-12-29 03:14:10.646429 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {} }, message: Message { Type: Signal, Path: "/org/freede
+[2026-12-29 03:17:10.893572 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {"session_handle": Variant("/org/freedesktop/portal/deskt
+[2026-12-29 03:17:10.897054 +00:00] DEBUG [libs/scrap/src/wayland/pipewire.rs:916] Response from DBus: response: OrgFreedesktopPortalRequestResponse { response: 0, results: {} }, message: Message { Type: Signal, Path: "/org/freede
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_03-07-43.log
+[2026-12-29 03:07:43.659742 +00:00] INFO [src/server.rs:672] DISPLAY=Ok(":0")
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_03-07-43.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_03-07-42.log
+[2026-12-29 03:07:42.168264 +00:00] INFO [src/server.rs:672] DISPLAY=Ok(":0")
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_03-07-41.log
+Dec 29 03:12:38 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:39 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:40 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:40 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:41 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:42 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:42 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:12:43 ubuntu kwin_wayland_wrapper[1225]: kf.windowsystem: static bool KX11Extras::mapViewport() may only be used on X11
+Dec 29 03:14:10 ubuntu xdg-desktop-portal-kde[29310]: qrc:/qt/qml/org/kde/desktop/TabButton.qml:22: TypeError: Cannot read property 'y' of null
+Dec 29 03:14:10 ubuntu xdg-desktop-portal-kde[29310]: qrc:/qt/qml/org/kde/desktop/TabButton.qml:22: TypeError: Cannot read property 'y' of null
+Dec 29 03:17:10 ubuntu xdg-desktop-portal-kde[29310]: qrc:/qt/qml/org/kde/desktop/TabButton.qml:22: TypeError: Cannot read property 'y' of null
+Dec 29 03:17:10 ubuntu xdg-desktop-portal-kde[29310]: qrc:/qt/qml/org/kde/desktop/TabButton.qml:22: TypeError: Cannot read property 'y' of null
+exit=0 03:19:27
