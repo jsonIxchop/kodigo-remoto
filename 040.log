@@ -1,0 +1,142 @@
+bfa6ba63b2745ace87b2cdd4900de59dca339272a8fdf60a80f1702036b71178  pkg/1.2.3.deb
+[01;32mOutput: [0;0m1 Virtual-1 a774a6f3-137a-4122-8e83-1709ee350d0f
+[01;33m	Geometry: [0;0m0,0 1280x800
+screen kub-konsole: 1280x800 64347 colours mean=0.412362
+
+################ 1.4.3
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=16350,fd=35))                   
+16348 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+16350 /usr/share/rustdesk/rustdesk --server
+cards [('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+screen picker-42: 1280x800 65188 colours mean=0.602096
+press Share True
+  as Android displays [(0, 0, 1280, 800, '')] frames 2 ended None
+  picture 1.4.3-13379-android 1280x800 42403 colours mean=0.403058 frames 2
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture 1.4.3-13379-android-2 1280x800 67233 colours mean=0.764419 frames 13
+screen 1.4.3-13379-after: 1280x800 68679 colours mean=0.773996
+  as Windows displays [(0, 0, 1280, 800, '')] frames 16 ended None
+  picture 1.4.3-13379-windows 1280x800 60739 colours mean=0.768668 frames 16
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture 1.4.3-13379-windows-2 1280x800 60599 colours mean=0.768748 frames 43
+# tray items registered and removed: 3 3 
+time=1798512523.563889	member=RegisterStatusNotifierItem	string ":1.142"
+time=1798512523.570687	member=StatusNotifierItemRegistered	string ":1.142/StatusNotifierItem"
+time=1798512549.471044	member=StatusNotifierItemUnregistered	string ":1.142/StatusNotifierItem"
+time=1798512561.754254	member=RegisterStatusNotifierItem	string ":1.176"
+time=1798512561.755160	member=StatusNotifierItemRegistered	string ":1.176/StatusNotifierItem"
+time=1798512583.453445	member=StatusNotifierItemUnregistered	string ":1.176/StatusNotifierItem"
+time=1798512584.315285	member=StatusNotifierItemUnregistered	string ":1.135/org/ayatana/NotificationItem/tray_icon_tray_app"
+time=1798512584.416065	member=RegisterStatusNotifierItem	string "/org/ayatana/NotificationItem/tray_icon_tray_app"
+time=1798512584.416709	member=StatusNotifierItemRegistered	string ":1.181/org/ayatana/NotificationItem/tray_icon_tray_app"
+server: [2026-12-29 02:48:49.436826 +00:00] ERROR [src/server/service.rs:308] Error of monitor0 service: SWITCH
+server: [2026-12-29 02:45:40.448343 +00:00] ERROR [src/server/wayland.rs:119] Wayland portal handshake failed: wl-stage:start:no-response:
+
+################ nightly
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=25491,fd=30))                   
+25491 /usr/share/rustdesk/rustdesk --server
+  as Android displays [(0, 0, 1280, 800, '')] frames 22 ended None
+  picture nightly-13379-android 1280x800 62090 colours mean=0.768421 frames 22
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture nightly-13379-android-2 1280x800 60249 colours mean=0.768439 frames 140
+screen nightly-13379-after: 1280x800 68655 colours mean=0.774102
+  as Windows displays [(0, 0, 1280, 800, '')] frames 57 ended None
+  picture nightly-13379-windows 1280x800 60878 colours mean=0.768689 frames 57
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture nightly-13379-windows-2 1280x800 61295 colours mean=0.768588 frames 177
+# tray items registered and removed: 3 3 
+time=1798512619.450974	member=RegisterStatusNotifierItem	string ":1.208"
+time=1798512619.451809	member=StatusNotifierItemRegistered	string ":1.208/StatusNotifierItem"
+time=1798512642.913846	member=StatusNotifierItemUnregistered	string ":1.208/StatusNotifierItem"
+time=1798512657.144953	member=RegisterStatusNotifierItem	string ":1.245"
+time=1798512657.146656	member=StatusNotifierItemRegistered	string ":1.245/StatusNotifierItem"
+time=1798512681.459418	member=StatusNotifierItemUnregistered	string ":1.245/StatusNotifierItem"
+time=1798512682.213871	member=StatusNotifierItemUnregistered	string ":1.196/org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk"
+time=1798512682.346720	member=RegisterStatusNotifierItem	string "/org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk"
+time=1798512682.347522	member=StatusNotifierItemRegistered	string ":1.256/org/ayatana/NotificationItem/tray_icon_tray_app_rustdesk"
+server: [2026-12-29 02:51:00.577083 +00:00] ERROR [src/server/video_service.rs:1358] encode fail: no valid frame, times: 1
+server: [2026-12-29 02:51:12.159002 +00:00] ERROR [src/server/video_service.rs:1358] encode fail: no valid frame, times: 1
+server: [2026-12-29 02:48:49.436826 +00:00] ERROR [src/server/service.rs:308] Error of monitor0 service: SWITCH
+
+################ 1.2.3
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=29946,fd=33))                   
+29944 sudo XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/lib/rustdesk/rustdesk --server
+29946 /usr/lib/rustdesk/rustdesk --server
+  as Android displays [(0, 0, 1280, 800, '')] frames 25 ended None
+  picture 1.2.3-13379-android 1280x800 58702 colours mean=0.768703 frames 25
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture 1.2.3-13379-android-2 1280x800 55428 colours mean=0.768794 frames 80
+screen 1.2.3-13379-after: 1280x800 68484 colours mean=0.774114
+  as Windows displays [(0, 0, 1280, 800, '')] frames 25 ended None
+  picture 1.2.3-13379-windows 1280x800 57832 colours mean=0.768654 frames 25
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture 1.2.3-13379-windows-2 1280x800 56991 colours mean=0.768855 frames 83
+# tray items registered and removed: 46 46 
+time=1798512716.079872	member=RegisterStatusNotifierItem	string ":1.266"
+time=1798512716.080875	member=StatusNotifierItemRegistered	string ":1.266/StatusNotifierItem"
+time=1798512716.161864	member=StatusNotifierItemUnregistered	string ":1.266/StatusNotifierItem"
+time=1798512716.223641	member=RegisterStatusNotifierItem	string ":1.269"
+time=1798512716.224252	member=StatusNotifierItemRegistered	string ":1.269/StatusNotifierItem"
+time=1798512717.520864	member=RegisterStatusNotifierItem	string ":1.276"
+time=1798512717.523710	member=StatusNotifierItemRegistered	string ":1.276/StatusNotifierItem"
+time=1798512717.582290	member=StatusNotifierItemUnregistered	string ":1.276/StatusNotifierItem"
+time=1798512718.544581	member=RegisterStatusNotifierItem	string ":1.280"
+time=1798512718.545373	member=StatusNotifierItemRegistered	string ":1.280/StatusNotifierItem"
+time=1798512718.573492	member=StatusNotifierItemUnregistered	string ":1.280/StatusNotifierItem"
+time=1798512719.583986	member=RegisterStatusNotifierItem	string ":1.284"
+time=1798512719.584758	member=StatusNotifierItemRegistered	string ":1.284/StatusNotifierItem"
+time=1798512719.621938	member=StatusNotifierItemUnregistered	string ":1.284/StatusNotifierItem"
+time=1798512720.599902	member=RegisterStatusNotifierItem	string ":1.288"
+time=1798512720.600649	member=StatusNotifierItemRegistered	string ":1.288/StatusNotifierItem"
+time=1798512720.635097	member=StatusNotifierItemUnregistered	string ":1.288/StatusNotifierItem"
+time=1798512721.641490	member=RegisterStatusNotifierItem	string ":1.291"
+time=1798512721.642458	member=StatusNotifierItemRegistered	string ":1.291/StatusNotifierItem"
+time=1798512721.702385	member=StatusNotifierItemUnregistered	string ":1.291/StatusNotifierItem"
+time=1798512722.711859	member=RegisterStatusNotifierItem	string ":1.295"
+time=1798512722.713676	member=StatusNotifierItemRegistered	string ":1.295/StatusNotifierItem"
+time=1798512722.786693	member=StatusNotifierItemUnregistered	string ":1.295/StatusNotifierItem"
+time=1798512723.697834	member=RegisterStatusNotifierItem	string ":1.299"
+time=1798512723.698518	member=StatusNotifierItemRegistered	string ":1.299/StatusNotifierItem"
+time=1798512723.746431	member=StatusNotifierItemUnregistered	string ":1.299/StatusNotifierItem"
+time=1798512724.706893	member=RegisterStatusNotifierItem	string ":1.303"
+time=1798512724.707790	member=StatusNotifierItemRegistered	string ":1.303/StatusNotifierItem"
+time=1798512724.749726	member=StatusNotifierItemUnregistered	string ":1.303/StatusNotifierItem"
+time=1798512725.726702	member=RegisterStatusNotifierItem	string ":1.306"
+paste: Broken pipe
+server: [2026-12-29 02:51:00.577083 +00:00] ERROR [src/server/video_service.rs:1358] encode fail: no valid frame, times: 1
+server: [2026-12-29 02:51:12.159002 +00:00] ERROR [src/server/video_service.rs:1358] encode fail: no valid frame, times: 1
+exit=0 02:52:59
