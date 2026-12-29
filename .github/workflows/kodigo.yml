@@ -28,10 +28,52 @@ jobs:
       configuration: Release
       platform: x64
       target_version: Windows10
+  revisar:
+    # Revisa el codigo y dibuja las pantallas en minutos, antes de la compilacion larga.
+    needs:
+    - bridge
+    runs-on: ubuntu-22.04
+    steps:
+    - name: Checkout source code
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        persist-credentials: false
+        submodules: recursive
+    - name: Aplicar marca KODIGO REMOTO
+      run: python3 kodigo/aplicar_marca.py
+    - name: Restore bridge files
+      uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+      with:
+        name: bridge-artifact
+        path: ./
+    - name: Install flutter
+      uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225
+      with:
+        channel: stable
+        flutter-version: 3.24.5
+    - name: Paquetes
+      working-directory: flutter
+      run: flutter pub get --enforce-lockfile
+    - name: Dibujar pantallas
+      working-directory: flutter
+      run: flutter test --update-goldens test/kodigo_ui_test.dart
+    - name: Subir pantallas
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      with:
+        name: pantallas
+        path: flutter/test/kodigo/*.png
+    - name: Revisar codigo
+      if: ${{ !cancelled() }}
+      working-directory: flutter
+      run: >-
+        flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+        lib/common.dart lib/desktop/pages
   windows:
     needs:
     - bridge
     - topmost
+    - revisar
     runs-on: windows-2022
     steps:
     - name: Checkout source code
