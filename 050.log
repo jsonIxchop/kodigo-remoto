@@ -1,0 +1,180 @@
+
+################ 1.4.6
+install=0
+LISTEN 0      128                *:21118            *:*    u
+# 1. a normal session
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 02:54 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+02aae857f6b82bba
+offered: copy file:///tmp/RustDesk/cliprdr-server/report.bin
+pasted: 02aae857f6b82bba58d03c8b05668c97b87baef0c003065193dd5a57d5e3
+screen 1.4.6-13463b-1: 1280x800 4152 colours mean=0.45236
+# 2. the server killed during the session, then a new session
+ls: cannot access '/tmp/RustDesk/cliprdr-client': Permission denied
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 4 root root 4096 Dec 29 02:55 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-client type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk/cliprdr-client': Permission denied
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 4 root root 4096 Dec 29 02:55 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-client type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+ccafd3cde816498c
+offered: copy file:///tmp/RustDesk/cliprdr-server/report.bin
+pasted: ccafd3cde816498cb69729f3192ef699ed815559f5350e2287750590a26d
+screen 1.4.6-13463b-2: 1280x800 4213 colours mean=0.452362
+5f125cae38c77551
+pasted on the controlling side: 5f125cae38c77551b1bf1b32f795783b87aca01d91794e6729f124b0f5c3
+# 3. the service restarted during the session (what an update does), then a new session
+ls: cannot access '/tmp/RustDesk/cliprdr-client': Permission denied
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 4 root root 4096 Dec 29 02:57 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-client type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+874cbae8a64b44b4
+offered: copy file:///tmp/RustDesk/cliprdr-server/report.bin
+pasted: 874cbae8a64b44b42ca2f8696bea500d5e785ef2d635f931573a9256e838
+screen 1.4.6-13463b-3: 1280x800 4219 colours mean=0.452365
+server: [2026-12-29 02:57:27.980757 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:57:28.174152 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:57:43.529857 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:55:44.061496 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:55:44.253597 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:55:57.753054 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+# 4. first connected at the login screen, then logged in
+ls: cannot access '/tmp/RustDesk*/cliprdr*': No such file or directory
+drwxrwxrwx 2 root root 4096 Dec 29 02:58 /tmp/RustDesk
+lightdm  /usr/share/rustdesk/rustdesk --server
+screen 1.4.6-greeter: 1280x800 1162 colours mean=0.0142223
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 02:59 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+lightdm  /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 02:59 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+alice    /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 03:00 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+alice    /usr/share/rustdesk/rustdesk --server
+b1af1c871be73068
+offered: Error: target x-special/gnome-copied-files not available 
+pasted: sha256sum: '/home/alice/dst/*': No such file or directory
+screen 1.4.6-13463b-4: 1280x800 3836 colours mean=0.453353
+3c9962851405fb34
+pasted on the controlling side: 3c9962851405fb341da99069829e9a5c54a876900d25f095391f3b254802
+server: [2026-12-29 02:57:27.980757 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:57:28.174152 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 02:57:43.529857 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:00:05.554169 +00:00] ERROR [libs/clipboard/src/platform/unix/fuse/mod.rs:84] failed to mount cliprdr fuse: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+server: [2026-12-29 03:00:05.649356 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:00:36.061823 +00:00] ERROR [src/clipboard_file.rs:349] failed to parse file descriptors: CliprdrInit
+server: [2026-12-29 02:59:30.691793 +00:00] ERROR [libs/clipboard/src/platform/unix/fuse/mod.rs:84] failed to mount cliprdr fuse: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+
+################ nightly
+install=0
+LISTEN 0      128                *:21118            *:*    u
+# 1. a normal session
+ls: cannot access '/tmp/RustDesk-1000/cliprdr-server': Permission denied
+drwx------ 3 alice alice 4096 Dec 29 03:02 /tmp/RustDesk-1000
+drwx--x--x 2 root  root  4096 Dec 29 03:01 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+5a671c9258f79b20
+offered: copy file:///tmp/RustDesk-1000/cliprdr-server/report.bin
+pasted: 5a671c9258f79b207a70dce43fdc404879ca6479ed7d968621885abad588
+screen nightly-13463b-1: 1280x800 4114 colours mean=0.452361
+# 2. the server killed during the session, then a new session
+ls: cannot access '/tmp/RustDesk-1000/cliprdr-server': Permission denied
+drwx------ 3 alice alice 4096 Dec 29 03:03 /tmp/RustDesk-1000
+drwx--x--x 2 root  root  4096 Dec 29 03:01 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk-1000/cliprdr-server': Permission denied
+drwx------ 3 alice alice 4096 Dec 29 03:03 /tmp/RustDesk-1000
+drwx--x--x 2 root  root  4096 Dec 29 03:01 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+dd8dc3505de52cfe
+offered: copy file:///tmp/RustDesk-1000/cliprdr-server/report.bin
+pasted: dd8dc3505de52cfe5128171bac1fe7b270b3e10b7fe95c9a14bf8c3d0ff5
+screen nightly-13463b-2: 1280x800 4147 colours mean=0.452362
+571004373bcc74ba
+pasted on the controlling side: 571004373bcc74ba4a0b863846f8bbf6eb9be5702f89452d9cb960f13742
+# 3. the service restarted during the session (what an update does), then a new session
+ls: cannot access '/tmp/RustDesk-1000/cliprdr-server': Permission denied
+drwx------ 3 alice alice 4096 Dec 29 03:05 /tmp/RustDesk-1000
+drwx--x--x 2 root  root  4096 Dec 29 03:04 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+4d9dea3efc7bc151
+offered: copy file:///tmp/RustDesk-1000/cliprdr-server/report.bin
+pasted: 4d9dea3efc7bc151c5065ca8c339ab11d20c50b19bd75227e62f36911228
+screen nightly-13463b-3: 1280x800 4177 colours mean=0.452366
+server: [2026-12-29 03:04:52.269061 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:04:52.502141 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:05:07.747127 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:734] [Not Implemented] access(ino: 0x1, mask: 4)
+server: [2026-12-29 03:05:07.878688 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:05:52.767138 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:719] [Not Implemented] listxattr(ino: 0x2, size: 0)
+server: [2026-12-29 03:05:52.781900 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:566] [Not Implemented] flush(ino: 0x2, fh: 0, lock_owner: 5634710157825732875)
+server: [2026-12-29 03:03:21.835678 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:734] [Not Implemented] access(ino: 0x1, mask: 4)
+server: [2026-12-29 03:03:21.947746 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:03:22.194725 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:04:06.880067 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:719] [Not Implemented] listxattr(ino: 0x2, size: 0)
+server: [2026-12-29 03:04:06.887217 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:566] [Not Implemented] flush(ino: 0x2, fh: 0, lock_owner: 13364560143114414202)
+server: [2026-12-29 03:02:10.635189 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:734] [Not Implemented] access(ino: 0x1, mask: 4)
+server: [2026-12-29 03:02:55.599179 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:719] [Not Implemented] listxattr(ino: 0x2, size: 0)
+server: [2026-12-29 03:02:55.610843 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:566] [Not Implemented] flush(ino: 0x2, fh: 0, lock_owner: 16325622325546071896)
+server: [2026-12-29 03:00:05.554169 +00:00] ERROR [libs/clipboard/src/platform/unix/fuse/mod.rs:84] failed to mount cliprdr fuse: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+server: [2026-12-29 03:00:05.649356 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:00:36.061823 +00:00] ERROR [src/clipboard_file.rs:349] failed to parse file descriptors: CliprdrInit
+# 4. first connected at the login screen, then logged in
+ls: cannot access '/tmp/RustDesk*/cliprdr*': No such file or directory
+drwx------ 2 lightdm lightdm 4096 Dec 29 03:06 /tmp/RustDesk-111
+drwx--x--x 2 root    root    4096 Dec 29 03:06 /tmp/RustDesk-service
+lightdm  /usr/share/rustdesk/rustdesk --server
+screen nightly-greeter: 1280x800 1129 colours mean=0.0142261
+ls: cannot access '/tmp/RustDesk-111/cliprdr-server': Permission denied
+drwx------ 3 lightdm lightdm 4096 Dec 29 03:06 /tmp/RustDesk-111
+drwx--x--x 2 root    root    4096 Dec 29 03:06 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-111/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+lightdm  /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk-1000/cliprdr-server': Permission denied
+ls: cannot access '/tmp/RustDesk-111/cliprdr-server': Permission denied
+drwx------ 3 alice   alice   4096 Dec 29 03:06 /tmp/RustDesk-1000
+drwx------ 3 lightdm lightdm 4096 Dec 29 03:06 /tmp/RustDesk-111
+drwx--x--x 2 root    root    4096 Dec 29 03:06 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-111/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk-1000/cliprdr-server': Permission denied
+ls: cannot access '/tmp/RustDesk-111/cliprdr-server': Permission denied
+drwx------ 3 alice   alice   4096 Dec 29 03:07 /tmp/RustDesk-1000
+drwx------ 3 lightdm lightdm 4096 Dec 29 03:06 /tmp/RustDesk-111
+drwx--x--x 2 root    root    4096 Dec 29 03:06 /tmp/RustDesk-service
+rustdesk-cliprdr-fs on /tmp/RustDesk-111/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+alice    /usr/share/rustdesk/rustdesk --server
+5960c8193aebc87e
+offered: copy file:///tmp/RustDesk-1000/cliprdr-server/report.bin
+pasted: 5960c8193aebc87ec61598534a0a1e9e194195ada5118e02951eb9e73015
+screen nightly-13463b-4: 1280x800 4182 colours mean=0.452368
+b5d8a8d848205fb2
+pasted on the controlling side: b5d8a8d848205fb24e74adf69a8205bd4e32b796cdb2e88fd4233e296c4e
+server: [2026-12-29 03:04:52.502141 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:05:07.747127 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:734] [Not Implemented] access(ino: 0x1, mask: 4)
+server: [2026-12-29 03:05:07.878688 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:05:52.767138 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:719] [Not Implemented] listxattr(ino: 0x2, size: 0)
+server: [2026-12-29 03:05:52.781900 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:566] [Not Implemented] flush(ino: 0x2, fh: 0, lock_owner: 5634710157825732875)
+server: [2026-12-29 03:07:29.973934 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:734] [Not Implemented] access(ino: 0x1, mask: 4)
+server: [2026-12-29 03:07:30.096069 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:08:15.038125 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:719] [Not Implemented] listxattr(ino: 0x2, size: 0)
+server: [2026-12-29 03:08:15.049413 +00:00] WARN [/root/.cargo/git/checkouts/fuser-20e4c6f9e44b2c5f/a3c0bab/src/lib.rs:566] [Not Implemented] flush(ino: 0x2, fh: 0, lock_owner: 16466484399251443779)
+exit=0 03:08:59
