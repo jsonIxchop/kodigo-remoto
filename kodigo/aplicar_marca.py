@@ -100,7 +100,88 @@ for toml in ("Cargo.toml", "libs/portable/Cargo.toml"):
         ('FileDescription = "RustDesk Remote Desktop"', f'FileDescription = "{NOMBRE}"', 1),
         ('OriginalFilename = "rustdesk.exe"', f'OriginalFilename = "{INTERNO}.exe"', 1),
     )
-cambiar("flutter/lib/desktop/widgets/tabbar_widget.dart", ('"RustDesk",', f'"{NOMBRE}",', 1))
+cambiar(
+    "flutter/lib/desktop/widgets/tabbar_widget.dart",
+    ('"RustDesk",', f'"{NOMBRE}",', 1),
+    (
+        "import 'package:flutter_hbb/consts.dart';",
+        "import 'package:flutter_hbb/consts.dart';\nimport 'package:flutter_hbb/desktop/pages/kodigo_ui.dart';",
+        1,
+    ),
+    # Ventana principal sin barra gris: el contenido llega hasta arriba y los botones flotan encima.
+    (
+        "  @override\n  Widget build(BuildContext context) {\n    return Column(children: [\n      Obx(() {\n",
+        '''  Widget _barraKodigo() => Material(
+        type: MaterialType.transparency,
+        child: SizedBox(
+          height: kAltoVentana,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  final ahora = DateTime.now().millisecondsSinceEpoch;
+                  final pasado = ahora - _lastClickTime;
+                  _lastClickTime = ahora;
+                  if (pasado < bind.getDoubleClickTime()) {
+                    toggleMaximize(true)
+                        .then((v) => stateGlobal.setMaximized(v));
+                  }
+                },
+                onPanStart: (_) => startDragging(true),
+                child: const SizedBox.expand(),
+              ),
+            ),
+            Obx(() => KodigoBotonesVentana(
+                  maximizada: stateGlobal.isMaximized.value,
+                  onMinimizar: () => windowManager.minimize(),
+                  onMaximizar: () => toggleMaximize(true)
+                      .then((v) => stateGlobal.setMaximized(v)),
+                  onCerrar: () async {
+                    if (await onWindowCloseButton?.call() ?? true) {
+                      await windowManager.close();
+                    }
+                  },
+                )),
+          ]),
+        ),
+      );
+
+  Widget _ventanaKodigo() {
+    final pagina = _buildPageView();
+    return Stack(children: [
+      Positioned.fill(
+        child: Obx(() => Padding(
+              padding:
+                  EdgeInsets.only(top: isHideSingleItem() ? 0 : _kTabBarHeight),
+              child: pagina,
+            )),
+      ),
+      Positioned(
+        top: 0,
+        left: 0,
+        right: 0,
+        child: Obx(() => isHideSingleItem()
+            ? _barraKodigo()
+            : SizedBox(height: _kTabBarHeight, child: _buildBar())),
+      ),
+    ]);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (tabType == DesktopTabType.main &&
+        isWindows &&
+        !kUseCompatibleUiMode &&
+        !bind.isIncomingOnly()) {
+      return _ventanaKodigo();
+    }
+    return Column(children: [
+      Obx(() {
+''',
+        1,
+    ),
+)
 # Acerca de: se conserva el aviso de copyright original (AGPL) y se enlaza el codigo.
 cambiar(
     "flutter/lib/desktop/pages/desktop_setting_page.dart",
