@@ -1,0 +1,200 @@
+5626962f3c603a44228537bc70ec63e7f65cb3e4df3d0476d20f1f20989eab9e  pkg/1.2.2.deb
+55fb8568d739a13ad400f1fb6fe20a1a2062a062ae1344702e940111a273a0ac  pkg/nightly.deb
+    MIT-SHM
+    RANDR
+  dimensions:    1920x1080 pixels (321x200 millimeters)
+  depth of root window:    24 planes
+Screen 0: minimum 1280 x 768, current 1920 x 1080, maximum 1920 x 1080
+default connected primary 1920x1080+0+0 0mm x 0mm
+   1920x1080      0.00* 
+xrandr: Failed to get size of gamma for output default
+xrandr: Failed to get size of gamma for output default
+Monitors: 1
+ 0: +*default 1920/508x1080/286+0+0  default
+[    21.471] (II) LoadModule: "ddc"
+[    21.472] (II) VESA(0): Using EDID range info for horizontal sync
+[    21.472] (II) VESA(0): Using EDID range info for vertical refresh
+[    21.604] (II) VESA(0): <default monitor>: Using hsync range of 30.00-160.00 kHz
+[    21.604] (II) VESA(0): <default monitor>: Using vrefresh range of 50.00-125.00 Hz
+[    21.619] (II) LoadModule: "fb"
+[    21.619] (II) LoadModule: "int10"
+[    22.013] (II) LoadModule: "libinput"
+[    22.015] (II) Using input driver 'libinput' for 'Power Button'
+[    22.024] (II) Using input driver 'libinput' for 'AT Translated Set 2 keyboard'
+[    22.027] (II) Using input driver 'libinput' for 'VirtualPS/2 VMware VMMouse'
+[    22.031] (II) Using input driver 'libinput' for 'VirtualPS/2 VMware VMMouse'
+
+################ 1.2.2
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=3367,fd=17))      
+3287 /usr/bin/rustdesk --service
+3367 /usr/lib/rustdesk/rustdesk --server
+# connection 1
+screen 1.2.2-5661-1: 1920x1080 32248 colours mean=0.2982
+  as Linux displays [(0, 0, 1920, 1080, 'default')] frames 23 ended None
+  picture 1.2.2-5661-1 1920x1080 30897 colours mean=0.293391 frames 23
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture 1.2.2-5661-1-2 1920x1080 30015 colours mean=0.29313 frames 61
+root        3287 /usr/bin/rustdesk --service
+root        3367 /usr/lib/rustdesk/rustdesk --server
+cat: /tmp/typed: No such file or directory
+# connection 2
+screen 1.2.2-5661-2: 1920x1080 32389 colours mean=0.298235
+  as Linux displays [(0, 0, 1920, 1080, 'default')] frames 20 ended None
+  picture 1.2.2-5661-2 1920x1080 31141 colours mean=0.293597 frames 20
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture 1.2.2-5661-2-2 1920x1080 30007 colours mean=0.293152 frames 57
+root        3287 /usr/bin/rustdesk --service
+root        3367 /usr/lib/rustdesk/rustdesk --server
+cat: /tmp/typed: No such file or directory
+# connection 3
+  as Linux displays [(0, 0, 1920, 1080, 'default')] frames 14 ended ('closed without a reason', 4.73)
+  picture 1.2.2-5661-3 1920x1080 32783 colours mean=0.293741 frames 14
+  after moves: ended ('closed without a reason', 5.38)
+  after click 1 at (400, 250) ended ('closed without a reason', 5.38)
+screen 1.2.2-5661-3: 1920x1080 34115 colours mean=0.320222
+root        3287 /usr/bin/rustdesk --service
+root        8678 /usr/lib/rustdesk/rustdesk --server
+cat: /tmp/typed: No such file or directory
+Dec 29 02:44:45 ubuntu systemd[1]: rustdesk.service: Killing process 3127 (rustdesk) with signal SIGKILL.
+Dec 29 02:44:45 ubuntu systemd[1]: rustdesk.service: Killing process 3128 (rustdesk) with signal SIGKILL.
+Dec 29 02:44:45 ubuntu systemd[1]: rustdesk.service: Killing process 3129 (rustdesk) with signal SIGKILL.
+Dec 29 02:44:45 ubuntu systemd[1]: rustdesk.service: Killing process 3130 (n/a) with signal SIGKILL.
+Dec 29 02:44:45 ubuntu systemd[1]: rustdesk.service: Killing process 3133 (tokio-runtime-w) with signal SIGKILL.
+_usr_lib_rustdesk_rustdesk.1000.crash
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-44-46.log
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-44-33.log
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-44-36.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_r2026-12-29_02-44-43.restart-0001.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_r2026-12-29_02-44-43.restart-0000.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_r2026-12-29_02-44-43.log
+== /root/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-46.log
+[2026-12-29 02:44:58.708983 +00:00] ERROR [src/server/connection.rs:340] ipc to connection manager exit: reset by the peer
+[2026-12-29 02:45:23.170005 +00:00] ERROR [src/server/connection.rs:340] ipc to connection manager exit: reset by the peer
+[2026-12-29 02:45:50.456545 +00:00] ERROR [src/server/connection.rs:340] ipc to connection manager exit: reset by the peer
+== /root/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-33.log
+== /root/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-36.log
+== /root/.local/share/logs/RustDesk/password/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-44-32.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-44-35.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-22.log
+[2026-12-29 02:45:23.137753 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+[2026-12-29 02:45:46.722570 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-44-58.log
+[2026-12-29 02:44:58.400565 +00:00] ERROR [src/ipc.rs:289] Failed to start ipc_pa server at path /tmp/RustDesk/ipc_pa: Address already in use (os error 98)
+[2026-12-29 02:44:58.400603 +00:00] ERROR [src/ipc.rs:564] Failed to start pa ipc server: Address already in use (os error 98)
+[2026-12-29 02:44:58.681783 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+
+################ nightly
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=9808,fd=25))      
+9770 /usr/bin/rustdesk --service
+9807 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+9808 /usr/share/rustdesk/rustdesk --server
+9815 /usr/share/rustdesk/rustdesk --tray
+# connection 1
+screen nightly-5661-1: 1920x1080 34557 colours mean=0.321174
+  as Linux displays [(0, 0, 1920, 1080, 'default')] frames 79 ended None
+  picture nightly-5661-1 1920x1080 36973 colours mean=0.316084 frames 79
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture nightly-5661-1-2 1920x1080 36702 colours mean=0.301699 frames 270
+root        9770 /usr/bin/rustdesk --service
+root        9807 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustd
+alice       9808 /usr/share/rustdesk/rustdesk --server
+alice       9815 /usr/share/rustdesk/rustdesk --tray
+cat: /tmp/typed: No such file or directory
+# connection 2
+screen nightly-5661-2: 1920x1080 33758 colours mean=0.307035
+  as Linux displays [(0, 0, 1920, 1080, 'default')] frames 78 ended None
+  picture nightly-5661-2 1920x1080 36931 colours mean=0.301767 frames 78
+  after moves: ended None
+  after click 1 at (400, 250) ended None
+  after click 2 at (600, 300) ended None
+  after click 3 at (28, 772) ended None
+  after click 4 at (500, 320) ended None
+  after typing: ended None typed ''
+  picture nightly-5661-2-2 1920x1080 37281 colours mean=0.301803 frames 274
+root        9770 /usr/bin/rustdesk --service
+root        9807 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustd
+alice       9808 /usr/share/rustdesk/rustdesk --server
+alice       9815 /usr/share/rustdesk/rustdesk --tray
+cat: /tmp/typed: No such file or directory
+# connection 3
+  LOGIN FAILED: EOFError() 
+screen nightly-5661-3: 1920x1080 33394 colours mean=0.306137
+root        9770 /usr/bin/rustdesk --service
+root       11254 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustd
+alice      11255 /usr/share/rustdesk/rustdesk --server
+alice      11262 /usr/share/rustdesk/rustdesk --tray
+cat: /tmp/typed: No such file or directory
+Dec 29 02:45:59 ubuntu systemd[1]: rustdesk.service: Killing process 8723 (rustdesk) with signal SIGKILL.
+Dec 29 02:45:59 ubuntu systemd[1]: rustdesk.service: Killing process 8726 (rustdesk) with signal SIGKILL.
+Dec 29 02:45:59 ubuntu systemd[1]: rustdesk.service: Killing process 8727 (n/a) with signal SIGKILL.
+Dec 29 02:45:59 ubuntu systemd[1]: rustdesk.service: Killing process 8728 (rustdesk) with signal SIGKILL.
+Dec 29 02:45:59 ubuntu systemd[1]: rustdesk.service: Killing process 8729 (rustdesk) with signal SIGKILL.
+_usr_lib_rustdesk_rustdesk.1000.crash
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-44-46.log
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-44-33.log
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-44-36.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_r2026-12-29_02-44-43.restart-0001.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_r2026-12-29_02-44-43.restart-0000.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/option/rustdesk_r2026-12-29_02-44-43.log
+== /root/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-46.log
+[2026-12-29 02:44:58.708983 +00:00] ERROR [src/server/connection.rs:340] ipc to connection manager exit: reset by the peer
+[2026-12-29 02:45:23.170005 +00:00] ERROR [src/server/connection.rs:340] ipc to connection manager exit: reset by the peer
+[2026-12-29 02:45:50.456545 +00:00] ERROR [src/server/connection.rs:340] ipc to connection manager exit: reset by the peer
+== /root/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-33.log
+== /root/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-36.log
+== /root/.local/share/logs/RustDesk/password/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-46-05.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-44-32.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-46-07.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-44-45.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-44-35.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-46-08.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-46-06.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-46-19.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-46-08.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-46-05.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-46-19.log
+[2026-12-29 02:47:01.635771 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+[2026-12-29 02:47:32.712189 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-46-31.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-22.log
+[2026-12-29 02:45:23.137753 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-46.log
+[2026-12-29 02:45:46.722570 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-44-58.log
+[2026-12-29 02:44:58.400565 +00:00] ERROR [src/ipc.rs:289] Failed to start ipc_pa server at path /tmp/RustDesk/ipc_pa: Address already in use (os error 98)
+[2026-12-29 02:44:58.400603 +00:00] ERROR [src/ipc.rs:564] Failed to start pa ipc server: Address already in use (os error 98)
+[2026-12-29 02:44:58.681783 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+exit=0 02:47:45
