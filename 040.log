@@ -1,0 +1,23 @@
+################ 1.2.2
+1
+  ended None frames 104
+  windows: ['e2eprobe - RustDesk   Geometry: 300x490', '12343 /usr/share/rustdesk/rustdesk --cm', '']
+  picture 1.2.2-5661-cm1 1920x1080 34236 colours mean=0.293983 frames 104
+  ended None frames 106
+  windows: ['e2eprobe - RustDesk   Geometry: 300x490', '12837 /usr/share/rustdesk/rustdesk --cm', '']
+  picture 1.2.2-5661-cm2 1920x1080 34469 colours mean=0.293969 frames 106
+################ nightly
+1
+  ended None frames 104
+  windows: ['e2eprobe - RustDesk   Geometry: 300x490', '13543 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-5661-cm1 1920x1080 34010 colours mean=0.293998 frames 104
+  ended None frames 106
+  windows: ['e2eprobe - RustDesk   Geometry: 300x490', '13954 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-5661-cm2 1920x1080 34209 colours mean=0.29402 frames 106
+# the same guest without nomodeset
+done
+BOOT_IMAGE=/boot/vmlinuz-5.15.0-208-generic root=UUID=b0119336-943d-49bb-b1c3-cda0cd9a95bb ro console=tty1 console=ttyS0
+by-path
+card0
+Type=wayland
+exit=0 02:53:37
