@@ -1,0 +1,7 @@
+. $W/src/files/wl.sh
+# 5761: the app itself as the host (the 1.2.3 service cannot start --server under SELinux); then the nightly in the same two ways
+vm 'dmesg | grep -i avc | grep -iE "rustdesk|sudo" | tail -4 | cut -c1-300; journalctl -b --no-pager | grep -iE "avc.*(rustdesk|sudo)" | tail -4 | cut -c1-300'
+ans() { rm -f /tmp/share.txt; ( for i in $(seq 14); do sleep 1; sess 'python3 /usr/local/bin/share.py Virtual-1' > /tmp/s1.txt 2>&1; grep -q "^press True" /tmp/s1.txt && { tail -2 /tmp/s1.txt > /tmp/share.txt; break; }; [ $i = 7 ] && { screen $1-t7; sess 'python3 /usr/local/bin/share.py dump' > $O/dump-$1.txt; }; done ) & }
+t() { pat; ans $1; ctl $1 "login wait=30; sleep 4; check; shot a; click 300 200; click 1800 900; map 38,56,54; android xY; close" | grep -v PEERINFO; share_log | tail -2; patlog; screen $1; rlogs 'ERROR|panic|uinput|ortal.*(rror|ail)|ompositor' 2; }
+for v in 1.2.3 nightly; do echo "##### $v rpm, service"; rdpkg $v rpm | tail -8; t f20-$v-svc
+ echo "##### $v rpm, only the app window (no --server from the service)"; vm "grep -cE 'Permission denied' /root/.local/share/logs/RustDesk/service/*.log | tail -1"; [ $v = nightly ] && vm 'systemctl stop rustdesk; sleep 2'; sess_bg gui '/usr/bin/rustdesk'; sleep 12; vm "for kv in 'custom-rendezvous-server 127.0.0.1' 'direct-server Y' 'verification-method use-permanent-password'; do :; done; ss -ltnp | grep 21118; ps -eo user,args | grep '[r]ustdesk'"; t f20-$v-gui; vm 'systemctl -M alice@.host --user stop gui'; done
