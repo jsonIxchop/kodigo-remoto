@@ -1,0 +1,59 @@
+
+################ 1.4.3, both outputs shared
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=77347,fd=23))                   
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+screen picker-37: 1280x800 58169 colours mean=0.449084
+press Share True
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+screen picker-50: 1280x800 58124 colours mean=0.449035
+press Share True
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+screen picker-62: 1280x800 57856 colours mean=0.449887
+press Share True
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 77347 /usr/share/rustdesk/rustdesk --server
+screen picker-75: 1280x800 57104 colours mean=0.417418
+press Share True
+screen 1.4.3-13379d: 1280x800 57104 colours mean=0.417418
+  LOGIN FAILED: EOFError() 
+  server: 84451 /usr/share/rustdesk/rustdesk --server
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 84451 /usr/share/rustdesk/rustdesk --server
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 84451 /usr/share/rustdesk/rustdesk --server
+
+################ nightly, both outputs shared
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=92854,fd=32))                   
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+screen picker-225: 1280x800 57397 colours mean=0.4515
+press Share True
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+screen picker-237: 1280x800 57126 colours mean=0.417412
+press Share True
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+screen picker-250: 1280x800 57397 colours mean=0.4515
+press Share True
+focus check box Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) True
+focus check box Red Hat, Inc. Virtual-2-QEMU Monitor (Virtual-2) True
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 92854 /usr/share/rustdesk/rustdesk --server
+screen picker-262: 1280x800 57126 colours mean=0.417412
+press Share True
+screen nightly-13379d: 1280x800 57877 colours mean=0.449881
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 92854 /usr/share/rustdesk/rustdesk --server
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 92854 /usr/share/rustdesk/rustdesk --server
+  LOGIN FAILED: TimeoutError('timed out') 
+  server: 92854 /usr/share/rustdesk/rustdesk --server
+exit=0 03:11:17
