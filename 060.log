@@ -1,0 +1,87 @@
+/usr/bin/firefox
+remote=0
+
+################ Flatpak 1.4.3
+9293782e0129a71e653fd2d36db6c97c94b9c792e7a0798b5918ba4150d1bbc4  pkg/1.4.3.flatpak
+Installing runtime/org.freedesktop.Platform/x86_64/24.08
+Installing app/com.rustdesk.RustDesk/x86_64/master
+RustDesk	com.rustdesk.RustDesk		master	system
+0x02600028  0 0    0    1280 760  ubuntu Desktop
+0x04800028  0 249  139  800  550  ubuntu src2
+0x02a000f9  0 20   112  600  340  ubuntu x.txt (~)
+0x02e0000e  0 650  112  598  329  ubuntu terminal
+0x03000003  0 20   465  600  340  ubuntu T: — Mozilla Firefox
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=57747,fd=38))                   
+alice    bash -c flatpak run com.rustdesk.RustDesk > /tmp/fp.log 2>&1
+alice    bwrap --args 39 -- rustdesk
+alice    bwrap --args 39 -- rustdesk
+alice    rustdesk
+screen 1.4.3-13387-before: 1280x800 4784 colours mean=0.550054
+  login OK [(1280, 800)] ended None
+   0 click on editor   active window: '*x.txt (~)'
+   1 click on terminal active window: 'terminal'
+   2 click on browser  active window: 'T:x2 — Mozilla Firefox'
+   3 click on editor   active window: '*x.txt (~)'
+   4 click on browser  active window: 'T:x2 x4 — Mozilla Firefox'
+   5 click on terminal active window: 'terminal'
+  picture 1.4.3-13387-menu 1280x800 12103 colours mean=0.296588 frames 77
+   6 click on menu     active window: 'terminal'
+   7 click on editor   active window: '*x.txt (~)'
+   8 click on desktop  active window: 'Desktop'
+   9 click on browser  active window: 'T:x2 x4 x9 — Mozilla Firefox'
+  10 click on menu     active window: 'T:x2 x4 x9 — Mozilla Firefox'
+  11 click on terminal active window: 'terminal'
+  12 click on editor   active window: '*x.txt (~)'
+  13 click on menu     active window: '*x.txt (~)'
+  14 click on browser  active window: 'T:x2 x4 x9 x14 — Mozilla Firefox'
+  15 click on desktop  active window: 'Desktop'
+  16 click on terminal active window: 'terminal'
+  picture 1.4.3-13387-end 1280x800 12854 colours mean=0.548864 frames 172
+  editor   typed 'x0 x3 x7 x12 ', has 'x0 x3 x7 x12 ' OK
+  terminal typed 'x1 x5 x11 x16 ', has 'x1 x5 x11 x16 ' OK
+  browser  typed 'x2 x4 x9 x14 ', has 'x2 x4 x9 x14 — Mozilla Firefox' OK
+screen 1.4.3-13387-after: 1280x800 5512 colours mean=0.5501
+error: com.rustdesk.RustDesk is not running
+
+################ Flatpak nightly
+0d2aa730687b2931840a269d9996bef386228c7c1623e4f6d24abb4d82975ed6  pkg/nightly.flatpak
+Installing runtime/org.freedesktop.Platform/x86_64/24.08
+Installing app/com.rustdesk.RustDesk/x86_64/master
+RustDesk	com.rustdesk.RustDesk		master	system
+0x02600028  0 0    0    1280 760  ubuntu Desktop
+0x04800028  0 249  139  800  550  ubuntu src2
+0x02a000f9  0 20   112  600  340  ubuntu x.txt (~)
+0x02e0000e  0 650  112  598  329  ubuntu terminal
+0x03000003  0 20   465  600  340  ubuntu T: — Mozilla Firefox
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=73488,fd=25))                   
+alice    bash -c flatpak run com.rustdesk.RustDesk > /tmp/fp.log 2>&1
+alice    bwrap --args 38 -- rustdesk
+alice    bwrap --args 38 -- rustdesk
+alice    rustdesk
+screen nightly-13387-before: 1280x800 5187 colours mean=0.549887
+  login OK [(1280, 800)] ended None
+   0 click on editor   active window: '*x.txt (~)'
+   1 click on terminal active window: 'terminal'
+   2 click on browser  active window: 'T:x2 — Mozilla Firefox'
+   3 click on editor   active window: '*x.txt (~)'
+   4 click on browser  active window: 'T:x2 x4 — Mozilla Firefox'
+   5 click on terminal active window: 'terminal'
+  picture nightly-13387-menu 1280x800 12600 colours mean=0.296688 frames 190
+   6 click on menu     active window: 'terminal'
+   7 click on editor   active window: '*x.txt (~)'
+   8 click on desktop  active window: 'Desktop'
+   9 click on browser  active window: 'T:x2 x4 x9 — Mozilla Firefox'
+  10 click on menu     active window: 'T:x2 x4 x9 — Mozilla Firefox'
+  11 click on terminal active window: 'terminal'
+  12 click on editor   active window: '*x.txt (~)'
+  13 click on menu     active window: '*x.txt (~)'
+  14 click on browser  active window: 'T:x2 x4 x9 x14 — Mozilla Firefox'
+  15 click on desktop  active window: 'Desktop'
+  16 click on terminal active window: 'terminal'
+  picture nightly-13387-end 1280x800 13756 colours mean=0.5487 frames 454
+  editor   typed 'x0 x3 x7 x12 ', has 'x0 x3 x7 x12 ' OK
+  terminal typed 'x1 x5 x11 x16 ', has 'x1 x5 x11 x16 ' OK
+  browser  typed 'x2 x4 x9 x14 ', has 'x2 x4 x9 x14 — Mozilla Firefox' OK
+screen nightly-13387-after: 1280x800 5857 colours mean=0.550026
+error: com.rustdesk.RustDesk is not running
+exit=1 03:13:27
