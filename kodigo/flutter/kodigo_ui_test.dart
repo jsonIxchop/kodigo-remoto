@@ -19,6 +19,9 @@ Widget _app(KodigoVista vista,
         bool falta = false,
         List<KodigoReciente> recientes = _recientes,
         String? accion,
+        (String, Color) estado = ('Listo', kVerde),
+        String titulo = '',
+        Widget? seccion,
         void Function(String)? toque}) =>
     MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -32,12 +35,25 @@ Widget _app(KodigoVista vista,
         idControl: TextEditingController(text: id),
         faltaId: falta,
         recientes: recientes,
-        punto: kVerde,
-        estado: 'Listo',
+        punto: estado.$2,
+        estado: estado.$1,
         accion: accion,
         onAccion: () => toque?.call('accion'),
         pedirPermiso: clave == null,
-        version: '1.5.5',
+        secciones: [
+          for (final s in const [
+            'General e idioma',
+            'Contraseña y seguridad',
+            'Red',
+            'Pantalla',
+            'Impresora',
+            'Soporte por WhatsApp',
+            'Acerca de'
+          ])
+            KodigoSeccion(s, () => toque?.call(s))
+        ],
+        tituloSeccion: titulo,
+        seccion: seccion,
         enlaceAyuda: 'https://wa.me/50238460334?text=Hola',
         onCopiar: () => toque?.call('copiar'),
         onGirar: () => toque?.call('girar'),
@@ -52,8 +68,6 @@ Widget _app(KodigoVista vista,
         onTienda: () => toque?.call('tienda'),
         onAjustes: () => toque?.call('ajustes'),
         onPedirPermiso: (_) => toque?.call('permiso'),
-        onMasAjustes: () => toque?.call('mas'),
-        onFuente: () => toque?.call('fuente'),
         )),
         Positioned(
           top: 0,
@@ -66,6 +80,53 @@ Widget _app(KodigoVista vista,
           ),
         ),
       ]),
+    );
+
+// Controles con el tema de Kodigo, como quedan dentro de una seccion.
+Widget _muestra() => Theme(
+      data: kodigoTema(ThemeData(useMaterial3: false)),
+      child: Scaffold(
+        body: ListView(children: [
+          KodigoBloque(titulo: 'Servicio', children: [
+            Row(children: [
+              ElevatedButton(onPressed: () {}, child: const Text('Detener'))
+            ]),
+          ]),
+          KodigoBloque(titulo: 'Tema', children: [
+            for (final o in ['Claro', 'Oscuro', 'Tema del sistema'])
+              Row(children: [
+                Radio(value: o, groupValue: 'Claro', onChanged: (_) {}),
+                const SizedBox(width: 5),
+                Text(o),
+              ]),
+          ]),
+          KodigoBloque(titulo: 'Códec de hardware', children: [
+            for (final v in [true, false])
+              Row(children: [
+                Checkbox(value: v, onChanged: (_) {}),
+                const SizedBox(width: 5),
+                const Text('Habilitar códec por hardware'),
+              ]),
+          ]),
+          KodigoBloque(titulo: 'Red', children: [
+            Row(children: [Switch(value: true, onChanged: (_) {})]),
+          ]),
+        ]),
+      ),
+    );
+
+Widget _acerca([void Function(String)? toque]) => SingleChildScrollView(
+      child: KodigoAcerca(
+        version: '1.5.5',
+        fecha: '2026-12-29 18:20',
+        huella: '7a87 533d 346b 0bbc 6c5b 5219 3779 ac3a',
+        id: '111222333',
+        anio: 2026,
+        onFuente: () => toque?.call('fuente'),
+        onLicencia: () => toque?.call('licencia'),
+        onPrivacidad: () => toque?.call('privacidad'),
+        onSitio: () => toque?.call('sitio'),
+      ),
     );
 
 void main() {
@@ -106,6 +167,38 @@ void main() {
       foto(t, 'ajustes', normal, _app(KodigoVista.ajustes, clave: null)));
   testWidgets('inicio chica', (t) => foto(t, 'inicio_chica', chica,
       _app(KodigoVista.inicio, id: '373 851 935', accion: 'Actualizar')));
+  testWidgets('seccion', (t) => foto(t, 'seccion', normal,
+      _app(KodigoVista.seccion, titulo: 'General e idioma', seccion: _muestra())));
+  testWidgets('acerca', (t) => foto(t, 'acerca', normal,
+      _app(KodigoVista.seccion, titulo: 'Acerca de', seccion: _acerca())));
+  testWidgets('sin internet', (t) => foto(t, 'sin_internet', chica,
+      _app(KodigoVista.inicio, recientes: const [], accion: 'Instalar',
+          estado: ('Sin internet', kRojo))));
+
+  test('estado de conexion', () {
+    String e({bool d = false, bool i = true, bool l = false, bool c = false}) =>
+        kodigoEstado(detenido: d, internet: i, listo: l, conectando: c).$1;
+    expect(e(d: true, i: false), 'Servicio detenido');
+    expect(e(i: false, l: true), 'Sin internet');
+    expect(e(l: true), 'Listo');
+    expect(e(c: true), 'Conectando…');
+    expect(e(), 'Sin servidor');
+  });
+
+  testWidgets('acerca conserva la licencia', (t) async {
+    t.view.physicalSize = normal;
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final toques = <String>[];
+    await t.pumpWidget(
+        _app(KodigoVista.seccion, titulo: 'Acerca de', seccion: _acerca(toques.add)));
+    expect(find.textContaining('Purslane Tech Pte. Ltd.'), findsOneWidget);
+    expect(find.textContaining('NO WARRANTY'), findsOneWidget);
+    await t.ensureVisible(find.text('Source code'));
+    await t.tap(find.text('Source code'));
+    expect(toques, ['fuente']);
+  });
+
   testWidgets('ayuda chica', (t) => foto(t, 'ayuda_chica', chica, _app(KodigoVista.ayuda)));
 
   testWidgets('los botones responden', (t) async {

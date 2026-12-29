@@ -12,12 +12,212 @@ const kGrisAzul = Color(0xFFEEF2F8);
 const kTextoSuave = Color(0xFF465370);
 const kRojo = Color(0xFFB3261E);
 const kVerde = Color(0xFF1E8A5F);
+const _linea = Color(0xFFD6DCE9);
 const _fuente = 'Sora';
 
 const kCompacto = 560.0;
 const kAltoVentana = 38.0;
 
-enum KodigoVista { inicio, ayuda, ajustes }
+enum KodigoVista { inicio, ayuda, ajustes, seccion }
+
+/// Texto y color del estado de conexion.
+(String, Color) kodigoEstado(
+    {required bool detenido,
+    required bool internet,
+    required bool listo,
+    required bool conectando}) {
+  if (detenido) return ('Servicio detenido', kRojo);
+  if (!internet) return ('Sin internet', kRojo);
+  if (listo) return ('Listo', kVerde);
+  if (conectando) return ('Conectando…', kDorado);
+  return ('Sin servidor', kRojo);
+}
+
+/// Fila de Ajustes que abre una seccion.
+class KodigoSeccion {
+  final String titulo;
+  final VoidCallback onTap;
+  const KodigoSeccion(this.titulo, this.onTap);
+}
+
+/// Letra, colores y controles de Kodigo para las pantallas de RustDesk.
+ThemeData kodigoTema(ThemeData base) {
+  Color relleno(Set<WidgetState> e, Color libre) =>
+      e.contains(WidgetState.disabled)
+          ? const Color(0xFFB4BDCF)
+          : e.contains(WidgetState.selected)
+              ? kAzul
+              : libre;
+  final forma = RoundedRectangleBorder(borderRadius: BorderRadius.circular(10));
+  const densidad = VisualDensity(horizontal: -4, vertical: -2);
+  return base.copyWith(
+    scaffoldBackgroundColor: Colors.white,
+    canvasColor: Colors.white,
+    dividerColor: _linea,
+    dividerTheme: const DividerThemeData(color: _linea),
+    colorScheme: base.colorScheme.copyWith(
+        primary: kAzul, secondary: kAzul, background: Colors.white),
+    textTheme: base.textTheme
+        .apply(fontFamily: _fuente, bodyColor: kAzul, displayColor: kAzul),
+    iconTheme: const IconThemeData(color: kAzul),
+    cardTheme: const CardTheme(
+        color: Colors.transparent, elevation: 0, margin: EdgeInsets.zero),
+    checkboxTheme: base.checkboxTheme.copyWith(
+      visualDensity: densidad,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      fillColor: WidgetStateProperty.resolveWith((e) =>
+          e.contains(WidgetState.selected)
+              ? relleno(e, kAzul)
+              : Colors.transparent),
+      side: const BorderSide(color: Color(0xFF8391AD), width: 2),
+    ),
+    radioTheme: base.radioTheme.copyWith(
+      visualDensity: densidad,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      fillColor: WidgetStateProperty.resolveWith(
+          (e) => relleno(e, const Color(0xFF8391AD))),
+    ),
+    switchTheme: base.switchTheme.copyWith(
+      thumbColor: WidgetStateProperty.resolveWith((e) =>
+          e.contains(WidgetState.selected) ? relleno(e, kAzul) : Colors.white),
+      trackColor: WidgetStateProperty.resolveWith((e) =>
+          e.contains(WidgetState.selected)
+              ? kDorado
+              : const Color(0xFF8391AD)),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: kAzul,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        minimumSize: const Size(64, 42),
+        textStyle: _t(14, peso: FontWeight.w600),
+        shape: forma,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: Colors.white,
+        foregroundColor: kAzul,
+        side: const BorderSide(color: kAzul, width: 2),
+        minimumSize: const Size(64, 42),
+        textStyle: _t(14, peso: FontWeight.w600),
+        shape: forma,
+      ),
+    ),
+    inputDecorationTheme:
+        base.inputDecorationTheme.copyWith(fillColor: kGrisAzul),
+  );
+}
+
+/// Bloque de una seccion: titulo, contenido y linea, igual que las filas de Ajustes.
+class KodigoBloque extends StatelessWidget {
+  final String titulo;
+  final List<Widget> extra;
+  final List<Widget> children;
+  const KodigoBloque(
+      {super.key,
+      required this.titulo,
+      this.extra = const [],
+      required this.children});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration:
+            const BoxDecoration(border: Border(bottom: BorderSide(color: _linea))),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              Expanded(
+                  child: Text(titulo,
+                      style: _t(17, peso: FontWeight.w600, alto: 1.4))),
+              ...extra,
+            ]),
+            const SizedBox(height: 4),
+            for (final c in children)
+              Padding(padding: const EdgeInsets.only(top: 4), child: c),
+          ],
+        ),
+      );
+}
+
+/// Acerca de, en ingles. Conserva los avisos que pide la licencia AGPL-3.0.
+class KodigoAcerca extends StatelessWidget {
+  final String version;
+  final String fecha;
+  final String huella;
+  final String id;
+
+  /// Texto adicional de licencia que entrega el programa (normalmente vacio).
+  final String licencia;
+  final int anio;
+  final VoidCallback onFuente;
+  final VoidCallback onLicencia;
+  final VoidCallback onPrivacidad;
+  final VoidCallback onSitio;
+  const KodigoAcerca(
+      {super.key,
+      required this.version,
+      required this.fecha,
+      required this.huella,
+      required this.id,
+      this.licencia = '',
+      required this.anio,
+      required this.onFuente,
+      required this.onLicencia,
+      required this.onPrivacidad,
+      required this.onSitio});
+
+  @override
+  Widget build(BuildContext context) => SelectionArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            KodigoBloque(titulo: 'KODIGO REMOTO', children: [
+              _texto('KODIGO | Innovation & Development'),
+              _texto('Version $version  ·  Build $fecha'),
+              _texto('ID $id'),
+              _texto('Fingerprint $huella'),
+            ]),
+            KodigoBloque(titulo: 'License', children: [
+              _texto('Modified by Kodigo, December 2026. '
+                  'Modifications © 2026 Kodigo.'),
+              _texto('Based on RustDesk. '
+                  'Copyright © $anio Purslane Tech Pte. Ltd.'),
+              if (licencia.isNotEmpty) _texto(licencia),
+              _texto('Free software under the GNU AGPL v3.0: you may '
+                  'redistribute and modify it under that license. '
+                  'It comes with ABSOLUTELY NO WARRANTY.'),
+              const SizedBox(height: 4),
+              Wrap(spacing: 10, runSpacing: 10, children: [
+                _enlace('Source code', onFuente),
+                _enlace('License', onLicencia),
+                _enlace('Privacy', onPrivacidad),
+                _enlace('Website', onSitio),
+              ]),
+            ]),
+          ],
+        ),
+      );
+
+  Widget _texto(String s) =>
+      Text(s, style: _t(14, color: kTextoSuave, alto: 1.4));
+
+  Widget _enlace(String s, VoidCallback onTap) => _Boton(
+        onTap: onTap,
+        fondo: kGrisAzul,
+        radio: 10,
+        alto: 40,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(s, style: _t(14, peso: FontWeight.w600)),
+        ),
+      );
+}
 
 class KodigoReciente {
   final String id;
@@ -222,7 +422,9 @@ class KodigoInicioVista extends StatelessWidget {
   final String aviso;
   final bool pedirPermiso;
   final bool puedeCambiarPermiso;
-  final String version;
+  final List<KodigoSeccion> secciones;
+  final String tituloSeccion;
+  final Widget? seccion;
   final String enlaceAyuda;
 
   final VoidCallback onCopiar;
@@ -239,8 +441,6 @@ class KodigoInicioVista extends StatelessWidget {
   final VoidCallback onTienda;
   final VoidCallback onAjustes;
   final ValueChanged<bool> onPedirPermiso;
-  final VoidCallback onMasAjustes;
-  final VoidCallback onFuente;
 
   const KodigoInicioVista({
     super.key,
@@ -260,7 +460,9 @@ class KodigoInicioVista extends StatelessWidget {
     this.aviso = '',
     required this.pedirPermiso,
     this.puedeCambiarPermiso = true,
-    required this.version,
+    required this.secciones,
+    this.tituloSeccion = '',
+    this.seccion,
     required this.enlaceAyuda,
     required this.onCopiar,
     required this.onGirar,
@@ -276,8 +478,6 @@ class KodigoInicioVista extends StatelessWidget {
     required this.onTienda,
     required this.onAjustes,
     required this.onPedirPermiso,
-    required this.onMasAjustes,
-    required this.onFuente,
   });
 
   @override
@@ -409,12 +609,13 @@ class KodigoInicioVista extends StatelessWidget {
                 KodigoVista.inicio => _inicio(compacto),
                 KodigoVista.ayuda => _ayuda(),
                 KodigoVista.ajustes => _ajustes(),
+                KodigoVista.seccion => _seccion(),
               },
             ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: lado),
-            child: SizedBox(height: 60, child: _pie()),
+            child: SizedBox(height: 60, child: _pie(compacto)),
           ),
         ],
       );
@@ -613,19 +814,8 @@ class KodigoInicioVista extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(children: [
-              _Boton(
-                  onTap: onVolver,
-                  pista: 'Volver',
-                  ancho: 48,
-                  alto: 48,
-                  radio: 12,
-                  fondo: kGrisAzul,
-                  child: const KodigoIcono(KodigoIcono.volver)),
-              const SizedBox(width: 14),
-              Text('Ajustes', style: _t(26, peso: FontWeight.w600)),
-            ]),
-            const SizedBox(height: 14),
+            _titulo('Ajustes'),
+            const SizedBox(height: 8),
             _fila(
               'Pedir permiso siempre',
               'Nadie entra sin tocar Aceptar. Oculta la contraseña.',
@@ -640,33 +830,55 @@ class KodigoInicioVista extends StatelessWidget {
                     const WidgetStatePropertyAll(Colors.transparent),
               ),
             ),
-            _fila('Más ajustes', 'Contraseña fija, idioma, pantalla y red',
-                onTap: onMasAjustes,
-                fin: const KodigoIcono(KodigoIcono.siguiente)),
-            _fila('Soporte', 'WhatsApp 3846 0334', onTap: onAyuda),
-            _fila(
-                'Licencia',
-                'Versión $version. Software libre AGPL-3.0, sin garantía. '
-                    'Basado en RustDesk, © Purslane Tech Pte. Ltd. '
-                    'Modificado por Kodigo. Toca para ver el código fuente.',
-                onTap: onFuente),
+            for (final s in secciones)
+              _fila(s.titulo, '',
+                  onTap: s.onTap,
+                  fin: const KodigoIcono(KodigoIcono.siguiente, tam: 20)),
           ],
         ),
+      );
+
+  Widget _titulo(String texto) => Row(children: [
+        _Boton(
+            onTap: onVolver,
+            pista: 'Volver',
+            ancho: 48,
+            alto: 48,
+            radio: 12,
+            fondo: kGrisAzul,
+            child: const KodigoIcono(KodigoIcono.volver)),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(texto,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: _t(26, peso: FontWeight.w600)),
+        ),
+      ]);
+
+  Widget _seccion() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _titulo(tituloSeccion),
+          const SizedBox(height: 8),
+          Expanded(child: seccion ?? const SizedBox.shrink()),
+        ],
       );
 
   Widget _fila(String titulo, String detalle,
       {Widget? fin, VoidCallback? onTap}) {
     final contenido = Container(
-      padding: const EdgeInsets.symmetric(vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: 11),
       decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Color(0xFFD6DCE9)))),
+          border: Border(bottom: BorderSide(color: _linea))),
       child: Row(children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(titulo, style: _t(17, peso: FontWeight.w600, alto: 1.4)),
-              Text(detalle, style: _t(14, color: kTextoSuave, alto: 1.4)),
+              if (detalle.isNotEmpty)
+                Text(detalle, style: _t(14, color: kTextoSuave, alto: 1.4)),
             ],
           ),
         ),
@@ -676,7 +888,7 @@ class KodigoInicioVista extends StatelessWidget {
     return onTap == null ? contenido : InkWell(onTap: onTap, child: contenido);
   }
 
-  Widget _pie() => Row(children: [
+  Widget _pie(bool compacto) => Row(children: [
         Expanded(
             child: Row(children: [
         if (vista == KodigoVista.inicio) ...[
@@ -686,10 +898,11 @@ class KodigoInicioVista extends StatelessWidget {
               decoration: BoxDecoration(color: punto, shape: BoxShape.circle)),
           const SizedBox(width: 10),
           Flexible(
-              child: Text(estado,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _t(15))),
+              // Si no cabe se achica; nunca se corta con puntos.
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(estado, maxLines: 1, style: _t(15)))),
           if (accion != null) ...[
             const SizedBox(width: 14),
             _Boton(
@@ -708,14 +921,17 @@ class KodigoInicioVista extends StatelessWidget {
         ])),
         _Boton(
           onTap: onTienda,
+          pista: compacto && accion != null ? 'Tienda' : null,
           radio: 10,
           alto: 44,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const KodigoIcono(KodigoIcono.tienda, tam: 22),
-              const SizedBox(width: 10),
-              Text('Tienda', style: _t(15, peso: FontWeight.w600)),
+              if (!compacto || accion == null) ...[
+                const SizedBox(width: 10),
+                Text('Tienda', style: _t(15, peso: FontWeight.w600)),
+              ],
             ]),
           ),
         ),
