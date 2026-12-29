@@ -1,0 +1,32 @@
+()
+/bin/sh /bin/sh /bin/sh /bin/sh alsa-lib cjkuni-uming-fonts curl gtk3 ld-linux-x86-64.so.2()(64bit) ld-linux-x86-64.so.2(GLIBC_2.3)(64bit) libX11.so.6()(64bit) libXfixes libXfixes.so.3()(64bit) libXtst.so.6()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.10)(64bit) libc.so.6(GLIBC_2.11)(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.15)(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.18)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.25)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.3.2)(64bit) libc.so.6(GLIBC_2.3.3)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.6)(64bit) libc.so.6(GLIBC_2.7)(64bit) libc.so.6(GLIBC_2.9)(64bit) libcairo.so.2()(64bit) libdl.so.2()(64bit) libdl.so.2(GLIBC_2.2.5)(64bit) libgcc_s.so.1()(64bit) libgcc_s.so.1(GCC_3.0)(64bit) libgcc_s.so.1(GCC_3.3)(64bit) libgcc_s.so.1(GCC_3.3.1)(64bit) libgcc_s.so.1(GCC_4.2.0)(64bit) libgdk-3.so.0()(64bit) libgdk_pixbuf-2.0.so.0()(64bit) libglib-2.0.so.0()(64bit) libgobject-2.0.so.0()(64bit) libgtk-3.so.0()(64bit) libm.so.6()(64bit) libm.so.6(GLIBC_2.2.5)(64bit) libm.so.6(GLIBC_2.27)(64bit) libpango-1.0.so.0()(64bit) libpangocairo-1.0.so.0()(64bit) libpthread.so.0()(64bit) libpthread.so.0(GLIBC_2.2.5)(64bit) libpthread.so.0(GLIBC_2.3.2)(64bit) libpthread.so.0(GLIBC_2.3.3)(64bit) libpulse-simple.so.0()(64bit) libpulse-simple.so.0(PULSE_0)(64bit) libpulse.so.0()(64bit) libpulse.so.0(PULSE_0)(64bit) librt.so.1()(64bit) librt.so.1(GLIBC_2.2.5)(64bit) libuuid.so.1()(64bit) libuuid.so.1(UUID_1.0)(64bit) libxcb libxcb-randr.so.0()(64bit) libxcb-shm.so.0()(64bit) libxcb.so.1()(64bit) libxdo libxdo.so.3()(64bit) pulseaudio-libs python3-pip rtld(GNU_HASH) 
+rustdesk-1.1.9-0.x86_64
+total 10052
+-rwxr-xr-x. 1 root root 10290392 Jun 13  2022 libsciter-gtk.so
+15344 bash -c rustdesk --server > /tmp/server.log 2>&1
+15365 rustdesk --server
+LISTEN 0      1024         0.0.0.0:21118      0.0.0.0:*    users:(("rustdesk",pid=15365,fd=18))                     
+  Legacy: sent 43 characters in 5.4 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -71, max -59
+  GNOME Shell answers on D-Bus, ms: median 5, max 56 of 127
+  picture r9-119-lower : no frames
+screen r9-119-lower: 1280x800 503 colours mean=0.217206
+  Legacy: sent 46 characters in 5.6 s, the terminal got 46: 'The Quick BROWN Fox: 12345 (jumps) over @home!' ended None
+  delay ms: median -71, max -69
+  GNOME Shell answers on D-Bus, ms: median 5, max 11 of 130
+  picture r9-119-mixed : no frames
+screen r9-119-mixed: 1280x800 509 colours mean=0.217282
+15344 bash -c rustdesk --server > /tmp/server.log 2>&1
+15365 rustdesk --server
+  File "/usr/share/rustdesk/files/pynput_service.py", line 1, in <module>
+    from pynput.keyboard import Key, Controller
+ModuleNotFoundError: No module named 'pynput'
+INFO:TIS: scaleFactor 1
+INFO:TIS: new connection #2: e2eprobe
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   6783 alice     20   0 4230952 269976 137876 S   6.7   2.7   0:04.11 gnome-s+
+      1 root      20   0  175636  18192  11236 S   0.0   0.2   0:01.35 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+exit=0 02:43:17
