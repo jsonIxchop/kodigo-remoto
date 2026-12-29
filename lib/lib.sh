@@ -34,6 +34,6 @@ ctl_x() { # ctl_x <WxH>: the controller's X server
   c "setsid Xvfb :88 -screen 0 ${1:-1280x800}x24 -fbdir /fb >/tmp/x.log 2>&1 </dev/null & sleep 2; dbus-daemon --session --fork --print-address > /tmp/bus; :"; }
 bg() { docker exec -d -u u -e DISPLAY=:88 -e LIBGL_ALWAYS_SOFTWARE=1 -e XDG_RUNTIME_DIR=/run/user/1777 ${ENVS:-} ${C:-ctl} bash -c "[ -f /tmp/bus ] && export DBUS_SESSION_BUS_ADDRESS=\$(cat /tmp/bus); $1"; }
 connect() { # connect <rustdesk binary>
-  bg "exec $1 --connect $(cat $W/hip) --password $PW > /tmp/ui.log 2>&1"; sleep ${2:-20}; c 'for w in $(xdotool search --onlyvisible --name . 2>/dev/null); do echo "$w $(xdotool getwindowname $w) $(xdotool getwindowgeometry $w | tail -2 | tr -s " \n" " ")"; done'; }
+  bg "exec $1 --connect $(cat $W/hip) --password $PW > /tmp/ui.log 2>&1"; sleep ${2:-20}; case $1 in */1.2.0/*|*/1.1.9/*) c "xdotool type --delay 60 \$PW; sleep 0.5; xdotool key Return"; sleep 8;; esac; c 'for w in $(xdotool search --onlyvisible --name . 2>/dev/null); do echo "$w $(xdotool getwindowname $w) $(xdotool getwindowgeometry $w | tail -2 | tr -s " \n" " ")"; done'; }
 old() { # old <version> <asset>: unpacked to /old/<version> in the controller
   get $1 $2 $1.deb; cr "mkdir -p /old/$1; dpkg-deb -x /pkg/$1.deb /old/$1; find /old/$1 -name rustdesk -type f -perm -u+x; ldd \$(find /old/$1 -name librustdesk.so) \$(find /old/$1 -name rustdesk -type f -perm -u+x) 2>/dev/null | grep 'not found' | grep -v flutter | sort -u"; }

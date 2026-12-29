@@ -9,7 +9,7 @@ jobs:
   t:
     strategy:
       fail-fast: false
-      matrix: { include: [ { t: scale, r: ubuntu-24.04 }, { t: layout, r: ubuntu-24.04 }, { t: glitch, r: ubuntu-24.04 }, { t: appimaged, r: ubuntu-24.04 } ] }
+      matrix: { include: [ { t: i3b, r: ubuntu-24.04 }, { t: layout, r: ubuntu-24.04 }, { t: winhost, r: ubuntu-24.04 }, { t: scale, r: ubuntu-24.04 }, { t: glitch, r: ubuntu-24.04 }, { t: appimaged, r: ubuntu-24.04 } ] }
     name: ${{ matrix.t }}
     runs-on: ${{ matrix.r || 'ubuntu-24.04' }}
     timeout-minutes: 60
