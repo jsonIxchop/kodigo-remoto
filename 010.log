@@ -1,0 +1,24 @@
+host-apt=0
+-rw-r--r-- 1 runner runner 821721088 Dec 29 02:32 base.img
+status: done
+6.17.0-40-generic
+Ubuntu 25.10
+Fetched 30.3 MB in 3s (8697 kB/s)
+Reading package lists...
+URIs: http://archive.ubuntu.com/ubuntu
+URIs: http://security.ubuntu.com/ubuntu
+apt=100
+E: Couldn't find any package by regex 'linux-modules-extra-6.17.0-40-generic'
+dpkg-query: no packages found matching plasma-workspace
+dpkg-query: no packages found matching kwin-wayland
+ls: cannot access '/usr/share/wayland-sessions': No such file or directory
+ls: cannot access '/usr/share/xsessions': No such file or directory
+Failed to enable unit: Unit sddm.service does not exist
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+Name=root Type=tty Class=user 
+Name=root Type=unspecified Class=manager-early 
+by-path
+card0
+renderD128
+screen kub-boot: 1280x800 2 colours mean=0.00440979
+exit=0 02:33:33
