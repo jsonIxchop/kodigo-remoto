@@ -1,0 +1,38 @@
+apt=0
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+kwin-wayland 4:6.4.5-0ubuntu3
+plasma-workspace 4:6.4.5-0ubuntu4
+ls: cannot access '/usr/share/xsessions': No such file or directory
+/usr/share/wayland-sessions:
+plasma.desktop
+Synchronizing state of sddm.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable sddm
+Name=alice Type=wayland Class=user 
+Name=alice Type=unspecified Class=manager 
+Name=root Type=tty Class=user 
+Name=root Type=unspecified Class=manager-early 
+by-path
+card0
+renderD128
+      3 xdg-desktop-por
+      2 pipewire
+      2 kioworker
+      2 dbus-daemon
+      1 xwaylandvideobr
+      1 xsettingsd
+      1 xembedsniproxy
+      1 xdg-permission-
+      1 xdg-document-po
+      1 wireplumber
+      1 systemd
+      1 startplasma-way
+      1 ssh-agent
+      1 polkit-kde-auth
+      1 plasmashell
+      1 pipewire-pulse
+      1 org_kde_powerde
+      1 obexd
+      1 mpris-proxy
+      1 kwin_wayland_wr
+screen kub-boot: 1280x800 56070 colours mean=0.557154
+exit=0 02:39:12
