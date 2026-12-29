@@ -39,6 +39,32 @@ jobs:
     - name: Aplicar marca KODIGO REMOTO
       shell: bash
       run: python3 kodigo/aplicar_marca.py
+    - name: Asegurar unzip
+      shell: bash
+      run: |
+        # La imagen de Windows ya no trae unzip y flutter-action lo necesita: se reemplaza con 7-Zip.
+        if ! command -v unzip >/dev/null 2>&1; then
+          mkdir -p "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/unzip" <<'FIN'
+        #!/bin/bash
+        # Reemplazo minimo de: unzip [-q] [-o] ARCHIVO [-d DESTINO]
+        archivo="" destino="."
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            -d) destino="$2"; shift ;;
+            -*) ;;
+            *) [ -z "$archivo" ] && archivo="$1" ;;
+          esac
+          shift
+        done
+        if command -v 7z >/dev/null 2>&1; then
+          exec 7z x -y -bso0 -bsp0 "-o$destino" "$archivo"
+        fi
+        exec python3 -m zipfile -e "$archivo" "$destino"
+        FIN
+          chmod +x "$RUNNER_TEMP/bin/unzip"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+        fi
     - name: Restore bridge files
       uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
       with:
@@ -55,6 +81,9 @@ jobs:
         channel: stable
         flutter-version: 3.24.5
         architecture: x64
+    - name: Comprobar Flutter
+      shell: bash
+      run: command -v flutter && command -v unzip
     - name: Replace engine with rustdesk custom flutter engine
       run: |
         flutter doctor -v
