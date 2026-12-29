@@ -1,0 +1,109 @@
+15:sudo -H pip3 install pynput
+ERROR: Could not build wheels for evdev, which is required to install pyproject.toml-based projects
+18741 bash -c rustdesk --server > /tmp/server.log 2>&1
+18762 rustdesk --server
+  Legacy: sent 43 characters in 5.3 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -74, max -71
+  GNOME Shell answers on D-Bus, ms: median 5, max 8 of 127
+  picture r9-119p-lower : no frames
+screen r9-119p-lower: 1280x800 503 colours mean=0.217209
+  Legacy: sent 46 characters in 5.7 s, the terminal got 46: 'The Quick BROWN Fox: 12345 (jumps) over @home!' ended None
+  delay ms: median -72, max -69
+  GNOME Shell answers on D-Bus, ms: median 5, max 7 of 130
+  picture r9-119p-mixed : no frames
+screen r9-119p-mixed: 1280x800 508 colours mean=0.217284
+  Legacy: sent 30 characters in 3.0 s, the terminal got 30: 'àéîõü ñç äöß €uro àéîõü ñç äöß' ended None
+  delay ms: median -70, max -47
+  GNOME Shell answers on D-Bus, ms: median 6, max 8881 of 23
+  picture r9-119p-accents : no frames
+screen r9-119p-accents: 1280x800 498 colours mean=0.217072
+18741 bash -c rustdesk --server > /tmp/server.log 2>&1
+18762 rustdesk --server
+22602 bash -c pgrep -af "[r]ustdesk|[p]ynput"; tail -5 /tmp/server.log; pkill -x rustdesk; pkill -f pynput_service; rm -rf /home/alice/.config/rustdesk
+ModuleNotFoundError: No module named 'pynput'
+INFO:TIS: scaleFactor 1
+INFO:TIS: new connection #2: e2eprobe
+INFO:TIS: scaleFactor 1
+INFO:TIS: new connection #3: e2eprobe
+################ nightly
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=23909,fd=20))                     
+23846 /usr/bin/rustdesk --service
+23907 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+23909 /usr/share/rustdesk/rustdesk --server
+23916 /usr/share/rustdesk/rustdesk --tray
+  Map: sent 43 characters in 5.3 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -71, max -65
+  GNOME Shell answers on D-Bus, ms: median 6, max 8 of 126
+  picture r9-n-Map 1280x800 2849 colours mean=0.213645 frames 172
+  Translate: sent 43 characters in 4.3 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -76, max -71
+  GNOME Shell answers on D-Bus, ms: median 6, max 8 of 118
+  picture r9-n-Translate 1280x800 2850 colours mean=0.213297 frames 158
+  Legacy: sent 43 characters in 5.2 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -74, max -71
+  GNOME Shell answers on D-Bus, ms: median 6, max 9 of 125
+  picture r9-n-Legacy 1280x800 3072 colours mean=0.213595 frames 169
+  Translate: sent 46 characters in 4.6 s, the terminal got 46: 'The Quick BROWN Fox: 12345 (jumps) over @home!' ended None
+  delay ms: median -75, max -71
+  GNOME Shell answers on D-Bus, ms: median 6, max 9 of 119
+  picture r9-n-Translate-mixed 1280x800 2999 colours mean=0.21335 frames 158
+  Translate: sent 30 characters in 3.1 s, the terminal got 30: 'àéîõü ñç äöß €uro àéîõü ñç äöß' ended None
+  delay ms: median -73, max -48
+  GNOME Shell answers on D-Bus, ms: median 6, max 77 of 104
+  picture r9-n-Translate-accents 1280x800 2997 colours mean=0.213112 frames 146
+  Legacy: sent 46 characters in 5.6 s, the terminal got 46: 'The Quick BROWN Fox: 12345 (jumps) over @home!' ended None
+  delay ms: median -73, max -65
+  GNOME Shell answers on D-Bus, ms: median 6, max 7 of 129
+  picture r9-n-Legacy-mixed 1280x800 3293 colours mean=0.213453 frames 174
+  Legacy: sent 30 characters in 3.5 s, the terminal got 30: 'àéîõü ñç äöß €uro àéîõü ñç äöß' ended None
+  delay ms: median -72, max -51
+  GNOME Shell answers on D-Bus, ms: median 6, max 59 of 108
+  picture r9-n-Legacy-accents 1280x800 2759 colours mean=0.213221 frames 152
+screen r9-n: 1280x800 498 colours mean=0.216961
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-45-44.log
+[2026-12-29 02:45:45.696021 +00:00] WARN [libs/hbb_common/src/config.rs:797] ID is invalid, generating new one
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-20.log
+[2026-12-29 02:43:01.981370 +00:00] WARN [libs/enigo/src/linux.rs:548] Failed to connect to /tmp/RustDesk/pynput_service: No such file or directory (os error 2)
+[2026-12-29 02:43:03.483557 +00:00] WARN [libs/enigo/src/linux.rs:548] Failed to connect to /tmp/RustDesk/pynput_service: No such file or directory (os error 2)
+[2026-12-29 02:43:15.331389 +00:00] ERROR [src/common.rs:223] test nat: Connection refused (os error 111)
+[2026-12-29 02:43:15.425858 +00:00] ERROR [src/server/connection.rs:174] ipc to connection manager exit: expected
+[2026-12-29 02:44:18.332056 +00:00] ERROR [src/common.rs:223] test nat: Connection refused (os error 111)
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-44-20.restart-0000.log
+[2026-12-29 02:45:04.448356 +00:00] WARN [libs/enigo/src/linux.rs:548] Failed to connect to /tmp/RustDesk/pynput_service: No such file or directory (os error 2)
+[2026-12-29 02:45:05.950593 +00:00] WARN [libs/enigo/src/linux.rs:548] Failed to connect to /tmp/RustDesk/pynput_service: No such file or directory (os error 2)
+[2026-12-29 02:45:17.786091 +00:00] ERROR [src/server/connection.rs:174] ipc to connection manager exit: expected
+[2026-12-29 02:45:17.812481 +00:00] ERROR [src/common.rs:223] test nat: Connection refused (os error 111)
+[2026-12-29 02:45:40.437009 +00:00] ERROR [src/server/connection.rs:174] ipc to connection manager exit: expected
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-45-45.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-45-56.log
+[2026-12-29 02:46:33.000621 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+[2026-12-29 02:46:57.003225 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-46-57.log
+[2026-12-29 02:47:02.751303 +00:00] ERROR [src/server/service.rs:308] Error of monitor0 service: SWITCH
+[2026-12-29 02:47:21.930374 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+[2026-12-29 02:47:46.056172 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+[2026-12-29 02:48:08.713703 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+[2026-12-29 02:48:14.476384 +00:00] ERROR [src/server/service.rs:308] Error of monitor0 service: SWITCH
+[2026-12-29 02:48:34.049373 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+[2026-12-29 02:48:57.164151 +00:00] WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-42-56.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-44-34.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-44-59.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-24.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-24.restart-0000.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-46-13.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-46-38.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-47-02.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-47-27.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-47-51.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-48-14.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-45-45.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-45-56.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-46-57.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+exit=0 02:48:58
