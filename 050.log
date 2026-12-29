@@ -1,0 +1,50 @@
+Type=x11
+by-path
+card0
+################ 1.2.2, normal boot, X11
+install=0
+1.2.2
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+done
+BOOT_IMAGE=/boot/vmlinuz-5.15.0-208-generic root=UUID=b0119336-943d-49bb-b1c3-cda0cd9a95bb ro nomodeset console=ttyS0
+ls: cannot access '/dev/dri': No such file or directory
+################ 1.2.2, nomodeset
+install=0
+1.2.2
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+[2026-12-29 03:02:36.985640 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+__strlen_evex
+fl_method_call_respond
+_ZL14method_call_cbP16_FlMethodChannelP13_FlMethodCallPv
+g_closure_invoke
+g_signal_emit_valist
+g_signal_emit
+--
+[2026-12-29 03:02:28.982638 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+__strlen_evex
+fl_method_call_respond
+_ZL14method_call_cbP16_FlMethodChannelP13_FlMethodCallPv
+################ nightly, nomodeset
+install=0
+1.5.5
+  ended None frames 50
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '3921 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-nms-cm1 1920x1080 23457 colours mean=0.277946 frames 50
+  ended None frames 52
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '4324 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-nms-cm2 1920x1080 23416 colours mean=0.277933 frames 52
+  ended None frames 71
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '4713 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-nms-cm3 1920x1080 23159 colours mean=0.277942 frames 71
+bfa6ba63b2745ace87b2cdd4900de59dca339272a8fdf60a80f1702036b71178  pkg/1.2.3.deb
+################ 1.2.3, nomodeset
+install=0
+1.2.3
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+  LOGIN FAILED: RuntimeError('login: Wrong Password') 
+exit=0 03:04:59
