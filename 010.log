@@ -1,0 +1,27 @@
+host-apt=0
+-rw-r--r-- 1 runner runner 569732096 Dec 29 02:32 base.img
+status: done
+7.3.8-arch1-1
+Arch Linux
+pacman=0
+(21/21) Updating the desktop file MIME type cache...
+xorg-server 26.1.0-4
+xfwm4 4.20.0-2
+lightdm 1:1.33.1-1
+mesa 1:26.3.3-1
+linux 7.3.11.arch1-2
+Adding user alice to group autologin
+Created symlink '/etc/systemd/system/display-manager.service' → '/usr/lib/systemd/system/lightdm.service'.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+connected
+connected
+root         471     463  0 02:35 tty7     00:00:00 /usr/lib/Xorg :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+alice        564     506  1 02:35 ?        00:00:01 xfwm4
+Screen 0: minimum 320 x 200, current 1280 x 800, maximum 8192 x 8192
+Virtual-1 connected 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+Virtual-2 connected 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1280/325x800/203+1280+0  Virtual-2
+screen arch-boot: 1280x800 5928 colours mean=0.320203
+exit=0 02:37:18
