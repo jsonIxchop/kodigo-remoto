@@ -1,0 +1,34 @@
+gpg:               imported: 1
+Fetched 130 kB in 1s (260 kB/s)
+Reading package lists...
+apt=0
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+dpkg-query: no packages found matching muffin
+cinnamon 6.4.14+xia
+nemo 6.4.5+xia
+xed 3.8.4+zara
+ 4    0 root  -     -    active no -
+c1 1000 alice seat0 tty7 active no -
+      2 pipewire
+      2 dbus-daemon
+      1 xapp-sn-watcher
+      1 wireplumber
+      1 systemd
+      1 pipewire-pulse
+      1 nemo-desktop
+      1 gvfsd-trash
+      1 gvfsd-metadata
+      1 gvfsd-fuse
+      1 gvfsd
+      1 gvfs-udisks2-vo
+      1 gvfs-mtp-volume
+      1 gvfs-gphoto2-vo
+      1 gvfs-goa-volume
+      1 gvfs-afc-volume
+      1 goa-identity-se
+      1 goa-daemon
+      1 gnome-keyring-d
+      1 dconf-service
+screen cin-boot: 1280x800 430 colours mean=0.00673353
+exit=0 02:37:40
