@@ -1,0 +1,34 @@
+host-apt=0
+-rw-r--r-- 1 runner runner 649199616 Dec 29 02:32 base.img
+status: done
+5.14.0-741.22.1.el9_9.x86_64
+Rocky Linux 9.9 (Blue Onyx)
+dnf=0
+
+Complete!
+gnome-shell-40.10-38.el9_9.x86_64
+xorg-x11-server-Xorg-1.20.11-39.el9_9.3.x86_64
+gdm-40.1-55.el9_9.x86_64
+
+[daemon]
+AutomaticLoginEnable=True
+AutomaticLogin=alice
+WaylandEnable=false
+
+[security]
+
+[xdmcp]
+
+[chooser]
+
+[debug]
+
+Removed "/etc/systemd/system/default.target".
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/graphical.target.
+1 1000 alice seat0 tty2 active no 
+5    0 root        n/a  active no 
+Name=alice Type=x11 Class=user 
+Name=root Type=tty Class=user 
+alice       4905    4893  0 02:34 tty2     00:00:00 /usr/libexec/Xorg vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background n
+screen r9-boot: 1280x800 465 colours mean=0.213554
+exit=0 02:35:12
