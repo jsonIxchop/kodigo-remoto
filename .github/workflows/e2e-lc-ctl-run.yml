@@ -1,0 +1,27 @@
+name: e2e-lc-ctl-run
+# throwaway: Linux controller items of #3565 on the nightly (master c3ba6f9b8), one run per push.
+# The text goes to the job log; only the screenshots are encrypted, because they show device IDs.
+on:
+  push:
+    branches: ['e2e/lc-ctl-run']
+permissions: { contents: read }
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix: { include: [ { t: i3, r: ubuntu-24.04 }, { t: unclutter, r: ubuntu-24.04 }, { t: qtile, r: ubuntu-24.04 }, { t: kodi, r: ubuntu-24.04 } ] }
+    name: ${{ matrix.t }}
+    runs-on: ${{ matrix.r || 'ubuntu-24.04' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: src }
+      - name: test
+        run: |
+          set +e
+          export W=$PWD; mkdir -p out up
+          bash src/t/${{ matrix.t }}.sh 2>&1 | tee up/result.txt
+          tar cz out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 src/lib/cert.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.t }}', path: up, retention-days: 3 }
