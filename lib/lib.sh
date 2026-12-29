@@ -24,7 +24,7 @@ host_up() { # host container h: ubuntu 24.04 with the nightly
   mk hst ubuntu:24.04; hr "$APT /pkg/nightly.deb xvfb openbox xterm xinput xdotool x11-xkb-utils x11-xserver-utils dbus-x11 procps libgl1-mesa-dri libegl1 libgles2 xclip >/tmp/apt.log 2>&1; echo host-apt=\$?"; base hst :87; }
 host_run() { # host_run [layout]: X, a terminal that keeps what is typed, a raw key log, the server
   hr 'pkill -x rustdesk; pkill -x xterm; pkill -x openbox; pkill -x Xvfb; sleep 1; rm -f /tmp/.X87-lock; true'
-  h "setsid Xvfb :87 -screen 0 1024x768x24 -fbdir /fb >/tmp/x.log 2>&1 </dev/null & sleep 2; dbus-daemon --session --fork --print-address > /tmp/bus"
+  h "setsid Xvfb :87 -screen 0 ${HRES:-1024x768}x24 -fbdir /fb >/tmp/x.log 2>&1 </dev/null & sleep 2; dbus-daemon --session --fork --print-address > /tmp/bus"
   h "setxkbmap ${1:-us}; setsid openbox >/dev/null 2>&1 </dev/null & sleep 1; : > /tmp/typed; setsid xterm -geometry 80x20+100+200 -e bash -c 'cat > /tmp/typed' >/dev/null 2>&1 </dev/null & sleep 1; setsid stdbuf -oL xinput test-xi2 --root > /tmp/xi 2>/dev/null </dev/null & sleep 1; setsid rustdesk --server >/tmp/server.log 2>&1 </dev/null & sleep 6; pgrep rustdesk >/dev/null || echo NO-SERVER"; HIP=$(ip hst); echo $HIP > $W/hip; }
 hmark() { h "echo \"== $1\" >> /tmp/xi"; }
 hkeys() { # raw keys on the host since the last mark: +code -code
