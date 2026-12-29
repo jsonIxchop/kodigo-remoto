@@ -13,7 +13,10 @@ NOMBRE = "KODIGO REMOTO"
 INTERNO = "KODIGO-REMOTO"  # RustDesk solo admite letras, numeros, guion y guion bajo
 SERVIDOR = "remoto.somoskodigo.com"
 CLAVE_PUBLICA = "fdUhxMU8uJfCKZ1cVOeO9l3cKdwW+noHVnEidmCO5SY="
-FUENTE = "https://github.com/jsonIxchop/kodigo-remoto"
+FUENTE = "https://github.com/jsonIxchop/kodigo-remoto/tree/kodigo"
+LICENCIA = "https://github.com/jsonIxchop/kodigo-remoto/blob/kodigo/LICENCE"
+SITIO = "https://somoskodigo.com"
+PRIVACIDAD = "https://somoskodigo.com/politica-de-privacidad/"
 
 RAIZ = Path(__file__).resolve().parent.parent
 AQUI = Path(__file__).resolve().parent
@@ -44,6 +47,14 @@ cambiar(
         "    ]));",
         1,
     ),
+    # Opcion propia de RustDesk para ocultar "Con tecnologia de RustDesk" en el inicio.
+    (
+        "pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();",
+        "pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([\n"
+        '        ("hide-powered-by-me".to_owned(), "Y".to_owned()),\n'
+        "    ]));",
+        1,
+    ),
 )
 # En los textos se muestra con espacio.
 cambiar(
@@ -55,15 +66,19 @@ cambiar(
     "flutter/windows/runner/Runner.rc",
     ('"FileDescription", "RustDesk Remote Desktop"', f'"FileDescription", "{NOMBRE}"', 1),
     ('"ProductName", "RustDesk"', f'"ProductName", "{NOMBRE}"', 1),
+    ('"CompanyName", "Purslane Tech Pte. Ltd."', '"CompanyName", "Kodigo"', 1),
+    ('"InternalName", "rustdesk"', f'"InternalName", "{INTERNO}"', 1),
+    ('"OriginalFilename", "rustdesk.exe"', f'"OriginalFilename", "{INTERNO}.exe"', 1),
 )
 for toml in ("Cargo.toml", "libs/portable/Cargo.toml"):
     cambiar(
         toml,
         ('ProductName = "RustDesk"', f'ProductName = "{NOMBRE}"', 1),
         ('FileDescription = "RustDesk Remote Desktop"', f'FileDescription = "{NOMBRE}"', 1),
+        ('OriginalFilename = "rustdesk.exe"', f'OriginalFilename = "{INTERNO}.exe"', 1),
     )
 cambiar("flutter/lib/desktop/widgets/tabbar_widget.dart", ('"RustDesk",', f'"{NOMBRE}",', 1))
-# Acerca de: creditos originales intactos + aviso de version modificada con enlace al codigo.
+# Acerca de: se conserva el aviso de copyright original (AGPL) y se enlaza el codigo.
 cambiar(
     "flutter/lib/desktop/pages/desktop_setting_page.dart",
     (
@@ -71,12 +86,18 @@ cambiar(
         "              InkWell(\n                  onTap: () {\n"
         f"                    launchUrlString('{FUENTE}');\n"
         "                  },\n                  child: Text(\n"
-        f"                    '{NOMBRE}: versión modificada de RustDesk (AGPL-3.0). Código fuente',\n"
+        f"                    'Software libre modificado, licencia AGPL-3.0. Ver código fuente',\n"
         "                    style: linkStyle,\n                  ).marginSymmetric(vertical: 4.0)),\n"
         "              Container(\n                decoration: const BoxDecoration(color: Color(0xFF1B3054)),",
         1,
     ),
+    ("launchUrlString('https://rustdesk.com/privacy.html')", f"launchUrlString('{PRIVACIDAD}')", 1),
+    ("launchUrlString('https://rustdesk.com')", f"launchUrlString('{SITIO}')", 1),
+    ("translate('Slogan_tip')", "'KODIGO | Innovación y Desarrollo'", 1),
 )
+cambiar("flutter/lib/desktop/pages/install_page.dart", ("https://rustdesk.com/privacy.html", LICENCIA, 2))
+cambiar("flutter/lib/desktop/pages/connection_page.dart", ("https://rustdesk.com/pricing", SITIO, 1))
+cambiar("flutter/lib/common.dart", ("Uri.parse('https://rustdesk.com')", f"Uri.parse('{SITIO}')", 1))
 
 for origen, destinos in {
     "icon.ico": ["res/icon.ico", "res/tray-icon.ico", "flutter/windows/runner/resources/app_icon.ico", "flutter/assets/icon.ico"],
