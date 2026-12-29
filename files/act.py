@@ -1,12 +1,16 @@
-import os, struct, subprocess, sys, time
+import os, shlex, struct, subprocess, sys, time
 import rd, message_pb2 as pb
 NAME = os.environ.get('BOX', 'box')
 def box(cmd, d=':87', user='u', timeout=25):
+    if os.environ.get('SESSION'):
+        w = os.path.expanduser('~/w/vmkey')
+        try: return subprocess.run(['ssh', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'LogLevel=ERROR', '-i', w, '-p', '2222', 'root@127.0.0.1', 'xs %s %s' % (os.environ['SESSION'], shlex.quote(cmd))], capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL).stdout
+        except subprocess.TimeoutExpired: return 'TIMEOUT'
     try: return subprocess.run(['docker', 'exec', '-u', user, '-e', 'DISPLAY=' + d, NAME, 'bash', '-c', cmd], capture_output=True, text=True, timeout=timeout).stdout
     except subprocess.TimeoutExpired: return 'TIMEOUT'
 class C(rd.Conn):
     def __init__(self, platform='Linux', **kw):
-        super().__init__(**kw); self.data = []; self.clips = []; self.audio = 0; self.info = None; self.boxes = []
+        super().__init__(**kw); self.data = []; self.clips = []; self.audio = 0; self.info = None; self.boxes = []; self.cursor = None
     def recv(self, t):
         m = super().recv(t); k = m.WhichOneof('union')
         if k == 'video_frame' and m.video_frame.WhichOneof('union') == 'vp8s': self.data += [f.data for f in m.video_frame.vp8s.frames]
@@ -14,6 +18,7 @@ class C(rd.Conn):
         elif k == 'multi_clipboards': self.clips += list(m.multi_clipboards.clipboards)
         elif k == 'audio_frame': self.audio += 1
         elif k == 'login_response' and m.login_response.WhichOneof('union') == 'peer_info': self.info = m.login_response.peer_info
+        elif k == 'cursor_position': self.cursor = (m.cursor_position.x, m.cursor_position.y)
         elif k == 'message_box': self.boxes.append((m.message_box.title, m.message_box.text))
         return m
     def mouse(self, mask, x, y, h=0.08): self.send(pb.Message(mouse_event=pb.MouseEvent(mask=mask, x=x, y=y))); self.hold(h)

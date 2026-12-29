@@ -49,3 +49,6 @@ cd /home/alice; setpriv --reuid=alice --regid=alice --init-groups bash -c '$2'
 X
 }
 rlogs() { vm "for f in \$(find /root/.local/share/logs /home/alice/.local/share/logs -name '*.log' 2>/dev/null); do echo \"== \$f\"; grep -aE 'ERROR|WARN|panic|Failed' \$f | grep -vE '21116|21114|heartbeat|udit|STUN|hwcodec|cuda' | tail -${1:-8} | cut -c1-230; done"; }
+guest() { vmcp $F/xs $F/reader.py root@127.0.0.1:/usr/local/bin/; vm 'chmod 755 /usr/local/bin/xs /usr/local/bin/reader.py'; export SESSION=$1; }
+xs() { vm "xs '$1' $(printf %q "$2")"; }
+xbg() { vm "setsid xs '$1' $(printf %q "$2") >/tmp/xbg.log 2>&1 </dev/null &"; }

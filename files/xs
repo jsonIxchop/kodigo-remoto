@@ -1,0 +1,5 @@
+#!/bin/bash
+# xs <process of alice's session> <command>: run it in that session
+P=$(pgrep -u alice -x "$1" | head -1); [ -n "$P" ] || { echo "no $1"; exit 1; }
+while IFS= read -r -d '' v; do case $v in DISPLAY=*|WAYLAND_DISPLAY=*|XAUTHORITY=*|DBUS_SESSION*|XDG_*|HOME=*|USER=*|LOGNAME=*|PATH=*|DESKTOP_SESSION=*|LANG=*) export "$v";; esac; done < /proc/$P/environ
+cd /home/alice; exec setpriv --reuid=alice --regid=alice --init-groups bash -c "$2"
