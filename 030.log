@@ -1,0 +1,167 @@
+084013ed7f619ab7b8cb0fdaf5b24e2b00e773bf3de31d4a365a97879891fedb  pkg/1.4.3.deb
+55fb8568d739a13ad400f1fb6fe20a1a2062a062ae1344702e940111a273a0ac  pkg/nightly.deb
+screen kub-konsole: 1280x800 56056 colours mean=0.557152
+
+################ 1.4.3
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=4210,fd=33))                    
+4071 /usr/bin/rustdesk --service
+4208 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+4210 /usr/share/rustdesk/rustdesk --server
+4213 /usr/share/rustdesk/rustdesk --tray
+root     /usr/bin/rustdesk --service
+root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --se
+alice    /usr/share/rustdesk/rustdesk --server
+alice    /usr/share/rustdesk/rustdesk --tray
+screen picker-26452: 1280x800 62277 colours mean=0.662974
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-31474: 1280x800 65476 colours mean=0.656468
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-29716: 1280x800 65476 colours mean=0.656468
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-14639: 1280x800 65476 colours mean=0.656468
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-31017: 1280x800 65476 colours mean=0.656468
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+  LOGIN FAILED: TimeoutError('timed out') 
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen 1.4.3-13379-after: 1280x800 65476 colours mean=0.656468
+  LOGIN FAILED: EOFError() 
+# tray items that came and went
+   string ":1.65"
+   string ":1.65"
+   string ":1.69"
+signal time=1798512074.561678 sender=:1.25 -> destination=(null destination) serial=290 path=/StatusNotifierWatcher; interface=org.kde.StatusNotifierWatcher; me
+   string ":1.69/StatusNotifierItem"
+signal time=1798512074.561891 sender=:1.25 -> destination=(null destination) serial=291 path=/modules/StatusNotifierWatcher; interface=org.kde.StatusNotifierWat
+   string ":1.69/StatusNotifierItem"
+signal time=1798512074.561898 sender=:1.25 -> destination=(null destination) serial=292 path=/modules/statusnotifierwatcher; interface=org.kde.StatusNotifierWat
+   string ":1.69/StatusNotifierItem"
+signal time=1798512127.526063 sender=:1.25 -> destination=(null destination) serial=297 path=/StatusNotifierWatcher; interface=org.kde.StatusNotifierWatcher; me
+   string ":1.69/StatusNotifierItem"
+signal time=1798512127.526093 sender=:1.25 -> destination=(null destination) serial=298 path=/modules/StatusNotifierWatcher; interface=org.kde.StatusNotifierWat
+   string ":1.69/StatusNotifierItem"
+signal time=1798512127.526139 sender=:1.25 -> destination=(null destination) serial=299 path=/modules/statusnotifierwatcher; interface=org.kde.StatusNotifierWat
+   string ":1.69/StatusNotifierItem"
+signal time=1798512127.859316 sender=:1.25 -> destination=(null destination) serial=301 path=/StatusNotifierWatcher; interface=org.kde.StatusNotifierWatcher; me
+   string ":1.64/org/ayatana/NotificationItem/tray_icon_tray_app"
+signal time=1798512127.859330 sender=:1.25 -> destination=(null destination) serial=302 path=/modules/StatusNotifierWatcher; interface=org.kde.StatusNotifierWat
+   string ":1.64/org/ayatana/NotificationItem/tray_icon_tray_app"
+signal time=1798512127.859332 sender=:1.25 -> destination=(null destination) serial=303 path=/modules/statusnotifierwatcher; interface=org.kde.StatusNotifierWat
+   string ":1.64/org/ayatana/NotificationItem/tray_icon_tray_app"
+   string "/org/ayatana/NotificationItem/tray_icon_tray_app"
+signal time=1798512127.980290 sender=:1.25 -> destination=(null destination) serial=308 path=/StatusNotifierWatcher; interface=org.kde.StatusNotifierWatcher; me
+   string ":1.87/org/ayatana/NotificationItem/tray_icon_tray_app"
+signal time=1798512127.980299 sender=:1.25 -> destination=(null destination) serial=309 path=/modules/StatusNotifierWatcher; interface=org.kde.StatusNotifierWat
+   string ":1.87/org/ayatana/NotificationItem/tray_icon_tray_app"
+signal time=1798512127.980305 sender=:1.25 -> destination=(null destination) serial=310 path=/modules/statusnotifierwatcher; interface=org.kde.StatusNotifierWat
+   string ":1.87/org/ayatana/NotificationItem/tray_icon_tray_app"
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-40-51.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-40-49.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-41-14.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-40-51.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-41-02.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-40-50.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-51.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-41-02.log
+[2026-12-29 02:41:12.262868 +00:00] ERROR [src/common.rs:1955] Failed to get public IPv6 address: Time out while reading socket
+[2026-12-29 02:41:20.531615 +00:00] WARN [src/server/connection.rs:1982] ipc to connection manager exit: reset by the peer
+[2026-12-29 02:42:07.170712 +00:00] WARN [src/server/connection.rs:1982] ipc to connection manager exit: reset by the peer
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-50.log
+
+################ nightly
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=11723,fd=33))                   
+11683 /usr/bin/rustdesk --service
+11721 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/xauth
+11723 /usr/share/rustdesk/rustdesk --server
+11730 /usr/share/rustdesk/rustdesk --tray
+root     /usr/bin/rustdesk --service
+root     sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/us
+alice    /usr/share/rustdesk/rustdesk --server
+alice    /usr/share/rustdesk/rustdesk --tray
+screen picker-17562: 1280x800 65617 colours mean=0.656456
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-22162: 1280x800 65509 colours mean=0.65646
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-13487: 1280x800 65509 colours mean=0.65646
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-7681: 1280x800 65522 colours mean=0.656459
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen picker-14404: 1280x800 65522 colours mean=0.656459
+cards [('check box', 'New Virtual Output'), ('heading', 'New Virtual Output'), ('check box', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)'), ('heading', 'Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1)')]
+focus heading Red Hat, Inc. Virtual-1-QEMU Monitor (Virtual-1) False
+  LOGIN FAILED: TimeoutError('timed out') 
+buttons [('button', 'Share'), ('button', 'Cancel')]
+press Share True
+screen nightly-13379-after: 1280x800 65522 colours mean=0.656459
+  LOGIN FAILED: TimeoutError('timed out') 
+# tray items that came and went
+   string ":1.103"
+   string ":1.103"
+   string ":1.110"
+signal time=1798512160.245314 sender=:1.25 -> destination=(null destination) serial=367 path=/StatusNotifierWatcher; interface=org.kde.StatusNotifierWatcher; me
+   string ":1.110/StatusNotifierItem"
+signal time=1798512160.245323 sender=:1.25 -> destination=(null destination) serial=368 path=/modules/StatusNotifierWatcher; interface=org.kde.StatusNotifierWat
+   string ":1.110/StatusNotifierItem"
+signal time=1798512160.245326 sender=:1.25 -> destination=(null destination) serial=369 path=/modules/statusnotifierwatcher; interface=org.kde.StatusNotifierWat
+   string ":1.110/StatusNotifierItem"
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-40-51.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-41-01.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-42-16.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-40-49.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-42-14.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-42-01.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-41-14.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-40-51.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-42-15.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-41-02.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-42-07.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-40-50.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-42-17.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-51.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-42-15.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-42-16.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-41-02.log
+[2026-12-29 02:41:12.262868 +00:00] ERROR [src/common.rs:1955] Failed to get public IPv6 address: Time out while reading socket
+[2026-12-29 02:41:20.531615 +00:00] WARN [src/server/connection.rs:1982] ipc to connection manager exit: reset by the peer
+[2026-12-29 02:42:07.170712 +00:00] WARN [src/server/connection.rs:1982] ipc to connection manager exit: reset by the peer
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-42-07.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-50.log
+exit=0 02:44:10
