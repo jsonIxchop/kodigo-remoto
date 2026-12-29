@@ -60,6 +60,25 @@ cambiar(
         1,
     ),
 )
+# Sin pestana de cuenta (la cuenta es del servicio de pago de RustDesk), en espanol y tema claro.
+cambiar(
+    "libs/hbb_common/src/config.rs",
+    (
+        "pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();",
+        "pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([\n"
+        '        ("disable-account".to_owned(), "Y".to_owned()),\n'
+        "    ]));",
+        1,
+    ),
+    (
+        "pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();",
+        "pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([\n"
+        '        ("lang".to_owned(), "es".to_owned()),\n'
+        '        ("theme".to_owned(), "light".to_owned()),\n'
+        "    ]));",
+        1,
+    ),
+)
 # En los textos se muestra con espacio.
 cambiar(
     "src/lang.rs",
@@ -109,6 +128,56 @@ cambiar(
     ("Color.fromARGB(255, 226, 66, 188)", "Color.fromARGB(255, 27, 48, 84)", 1),
     ("Color.fromARGB(255, 244, 114, 124)", "Color.fromARGB(255, 46, 84, 146)", 1),
 )
+# Pantalla de inicio propia: flutter/lib/desktop/pages/kodigo_inicio.dart y kodigo_ui.dart.
+cambiar(
+    "flutter/lib/desktop/pages/desktop_home_page.dart",
+    (
+        "import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';",
+        "import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';\n"
+        "import 'package:flutter_hbb/desktop/pages/kodigo_inicio.dart';",
+        1,
+    ),
+    (
+        "    final isIncomingOnly = bind.isIncomingOnly();\n    return _buildBlock(\n        child: Row(",
+        "    final isIncomingOnly = bind.isIncomingOnly();\n"
+        "    if (!isIncomingOnly && !bind.isOutgoingOnly()) {\n"
+        "      return _buildBlock(\n"
+        "          child: KodigoInicio(error: systemError, servicioDetenido: svcStopped));\n"
+        "    }\n"
+        "    return _buildBlock(\n        child: Row(",
+        1,
+    ),
+)
+cambiar(
+    "flutter/lib/desktop/pages/desktop_tab_page.dart",
+    (
+        "              controller: tabController,\n              tail: Offstage(\n"
+        "                offstage: bind.isIncomingOnly() || bind.isDisableSettings(),",
+        "              controller: tabController,\n              showLogo: false,\n              tail: Offstage(\n"
+        "                offstage: true, // Ajustes se abre desde la pantalla de inicio",
+        1,
+    ),
+)
+cambiar("flutter/windows/runner/main.cpp", ("Win32Window::Size size(800u, 600u);", "Win32Window::Size size(960u, 620u);", 1))
+# Azul de Kodigo en botones, interruptores y menus.
+cambiar(
+    "flutter/lib/common.dart",
+    ("accent = Color(0xFF0071FF)", "accent = Color(0xFF2F65BA)", 1),
+    ("accent50 = Color(0x770071FF)", "accent50 = Color(0x772F65BA)", 1),
+    ("accent80 = Color(0xAA0071FF)", "accent80 = Color(0xAA2F65BA)", 1),
+    ("button = Color(0xFF2C8CFF)", "button = Color(0xFF1B3054)", 1),
+)
+cambiar(
+    "flutter/pubspec.yaml",
+    (
+        "  fonts:\n    - family: GestureIcons\n",
+        "  fonts:\n    - family: Sora\n      fonts:\n"
+        "        - asset: assets/sora_400.ttf\n"
+        "        - asset: assets/sora_600.ttf\n          weight: 600\n"
+        "    - family: GestureIcons\n",
+        1,
+    ),
+)
 # El acceso directo del escritorio se llama "KODIGO REMOTO", con espacio.
 cambiar(
     "src/platform/windows.rs",
@@ -130,6 +199,13 @@ for origen, destinos in {
     "icon.png": ["res/icon.png", "flutter/assets/icon.png"],
     "logo_light.png": ["flutter/assets/logo_light.png"],
     "logo_dark.png": ["flutter/assets/logo_dark.png"],
+    "flutter/kodigo_panel.png": ["flutter/assets/kodigo_panel.png"],
+    "flutter/sora_400.ttf": ["flutter/assets/sora_400.ttf"],
+    "flutter/sora_600.ttf": ["flutter/assets/sora_600.ttf"],
+    "flutter/sora_LICENSE.txt": ["flutter/assets/sora_LICENSE.txt"],
+    "flutter/kodigo_ui.dart": ["flutter/lib/desktop/pages/kodigo_ui.dart"],
+    "flutter/kodigo_inicio.dart": ["flutter/lib/desktop/pages/kodigo_inicio.dart"],
+    "flutter/kodigo_ui_test.dart": ["flutter/test/kodigo_ui_test.dart"],
 }.items():
     for d in destinos:
         shutil.copyfile(AQUI / origen, RAIZ / d)
