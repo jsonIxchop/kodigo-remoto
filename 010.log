@@ -1,0 +1,20 @@
+host-apt=0
+-rw-r--r-- 1 runner runner 607870464 Dec 29 02:31 base.img
+status: done
+6.8.0-155-generic
+Ubuntu 24.04.5 LTS
+gpg:               imported: 1
+W: GPG error: http://packages.linuxmint.com zara Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY A6616109451BBBF2
+E: The repository 'http://packages.linuxmint.com zara Release' is not signed.
+apt=100
+Reading state information...
+E: Unable to locate package xed
+dpkg-query: no packages found matching cinnamon
+dpkg-query: no packages found matching muffin
+dpkg-query: no packages found matching nemo
+dpkg-query: no packages found matching xed
+bash: line 8: /etc/lightdm/lightdm.conf: No such file or directory
+Created symlink /etc/systemd/system/default.target → /usr/lib/systemd/system/graphical.target.
+3 0 root - - active no -
+screen cin-boot: 1280x800 2 colours mean=0.00446032
+exit=0 02:32:37
