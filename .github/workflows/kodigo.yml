@@ -63,6 +63,16 @@ jobs:
       with:
         name: pantallas
         path: flutter/test/kodigo/*.png
+    - name: Unir pantallas
+      if: ${{ !cancelled() }}
+      run: montage flutter/test/kodigo/*.png -tile 2x -geometry +16+16 -background '#888888' pantallas.png
+    - name: Subir imagen
+      # Sin comprimir, para verla directo en el navegador.
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      with:
+        path: pantallas.png
+        archive: false
     - name: Revisar codigo
       if: ${{ !cancelled() }}
       working-directory: flutter
