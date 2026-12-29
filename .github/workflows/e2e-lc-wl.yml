@@ -1,21 +1,21 @@
 name: e2e-lc-wl
-# throwaway: Wayland hosts, nightly (master c3ba6f9b8) against older releases
+# throwaway: Wayland hosts, the reporters' older distributions
 on:
   push:
-    branches: ['e2e/lc-wl-loop']
+    branches: ['e2e/lc-wl-old']
     paths: ['.github/workflows/e2e-lc-wl.yml']
 permissions: { contents: write }
 jobs:
   vm:
     strategy:
       fail-fast: false
-      matrix: { de: [kde, gnome, sway, hyprland, jammy] }
+      matrix: { de: [fedora38, devuan] }
     name: ${{ matrix.de }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     steps:
       - name: command loop
-        env: { GH_TOKEN: '${{ github.token }}', BR: e2e/lc-wl-loop, DE: '${{ matrix.de }}' }
+        env: { GH_TOKEN: '${{ github.token }}', BR: e2e/lc-wl-old, DE: '${{ matrix.de }}' }
         run: |
           set +e -u
           export W=$HOME/w; mkdir -p $W/out; cd $W

@@ -88,3 +88,21 @@ heads() {
   for a in "$@"; do n=$((n+1)); (setsid nohup python3 $F/vnchead.py $((5900+n)) ${a%x*} ${a#*x} > vnc$n.log 2>&1 &); done; sleep 25; cat vnc*.log; vm 'grep -H . /sys/class/drm/card*-*/status'
 }
 screenh() { mon "screendump /tmp/q$2.png -f png vga0 $2"; sleep 1; sudo cp /tmp/q$2.png $O/screen-$1-head$2.png; sudo chmod a+r $O/screen-$1-head$2.png; echo "screen $1 head $2: $(identify -format '%wx%h %k colours' $O/screen-$1-head$2.png)"; }
+# rdpkg <version|nightly> <rpm|deb>: installs that release's own package with the distribution's package manager
+rdpkg() {
+  local v=$1 k=$2 t=$1 n=$1; [ $v = nightly ] && n=1.5.5; local f=rustdesk-$n-x86_64.deb; [ $k = rpm ] && f=rustdesk-$n-0.x86_64.rpm
+  [ -f pkg-$v.$k ] || curl -sfLo pkg-$v.$k https://github.com/rustdesk/rustdesk/releases/download/$t/$f || { echo "no $v"; return 1; }
+  echo "### RustDesk $v $f $(sha256sum pkg-$v.$k | cut -c1-16)"; vmcp pkg-$v.$k root@127.0.0.1:/root/rd.$k
+  ssh $SSHO -p 2222 root@127.0.0.1 bash -s <<X
+if [ $k = rpm ]; then dnf -y remove rustdesk >/dev/null 2>&1; else DEBIAN_FRONTEND=noninteractive apt-get purge -yq rustdesk >/dev/null 2>&1; fi
+pkill -9 -x rustdesk; sleep 1; rm -rf /root/.config/rustdesk /home/alice/.config/rustdesk /root/.local/share/logs/RustDesk /home/alice/.local/share/logs/RustDesk /tmp/RustDesk*
+if [ $k = rpm ]; then dnf -y install /root/rd.rpm > /tmp/rdinst.log 2>&1; else DEBIAN_FRONTEND=noninteractive apt-get install -yq /root/rd.deb > /tmp/rdinst.log 2>&1; fi; echo "install=\$?"; tail -2 /tmp/rdinst.log
+sleep 6; for h in /root /home/alice; do mkdir -p \$h/.config/rustdesk; printf "password = '$RDPW'\nsalt = 'abcdef'\n" > \$h/.config/rustdesk/RustDesk.toml
+printf "[options]\ndirect-server = 'Y'\ncustom-rendezvous-server = '127.0.0.1'\nallow-auto-update = 'N'\nverification-method = 'use-permanent-password'\nenable-check-update = 'N'\n" > \$h/.config/rustdesk/RustDesk2.toml; done; chown -R alice: /home/alice/.config
+svc() { if command -v systemctl >/dev/null; then systemctl \$1 rustdesk; else pkill -9 -x rustdesk; sleep 1; [ \$1 = stop ] || (setsid nohup /usr/bin/rustdesk --service >/var/log/rustdesk-service.log 2>&1 &); fi; }
+svc restart; sleep 8
+for kv in "custom-rendezvous-server 127.0.0.1" "direct-server Y" "allow-auto-update N" "verification-method use-permanent-password"; do timeout 10 rustdesk --option \$kv >/dev/null 2>&1; done
+timeout 10 rustdesk --password $RDPW 2>&1 | tail -1; sleep 1; svc restart; sleep 12
+X
+  where
+}
