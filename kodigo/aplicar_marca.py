@@ -103,6 +103,28 @@ cambiar("flutter/lib/desktop/pages/install_page.dart", ("https://rustdesk.com/pr
 cambiar("flutter/lib/desktop/pages/connection_page.dart", ("https://rustdesk.com/pricing", SITIO, 1))
 cambiar("flutter/lib/common.dart", ("Uri.parse('https://rustdesk.com')", f"Uri.parse('{SITIO}')", 1))
 
+# Cuadros de aviso del inicio: azul y dorado en vez de rosado.
+cambiar(
+    "flutter/lib/desktop/pages/desktop_home_page.dart",
+    ("Color.fromARGB(255, 226, 66, 188)", "Color.fromARGB(255, 27, 48, 84)", 1),
+    ("Color.fromARGB(255, 244, 114, 124)", "Color.fromARGB(255, 46, 84, 146)", 1),
+)
+# El acceso directo del escritorio se llama "KODIGO REMOTO", con espacio.
+cambiar(
+    "src/platform/windows.rs",
+    (
+        r'"copy /Y \"{}\\{}.lnk\" \"%PUBLIC%\\Desktop\\\"",',
+        rf'"copy /Y \"{{}}\\{{}}.lnk\" \"%PUBLIC%\\Desktop\\{NOMBRE}.lnk\"",',
+        1,
+    ),
+    (
+        r'    if exist \"%PUBLIC%\\Desktop\\{app_name}.lnk\" del /f /q \"%PUBLIC%\\Desktop\\{app_name}.lnk\"' + "\n",
+        r'    if exist \"%PUBLIC%\\Desktop\\{app_name}.lnk\" del /f /q \"%PUBLIC%\\Desktop\\{app_name}.lnk\"' + "\n"
+        rf'    if exist \"%PUBLIC%\\Desktop\\{NOMBRE}.lnk\" del /f /q \"%PUBLIC%\\Desktop\\{NOMBRE}.lnk\"' + "\n",
+        1,
+    ),
+)
+
 for origen, destinos in {
     "icon.ico": ["res/icon.ico", "res/tray-icon.ico", "flutter/windows/runner/resources/app_icon.ico", "flutter/assets/icon.ico"],
     "icon.png": ["res/icon.png", "flutter/assets/icon.png"],
