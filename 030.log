@@ -1,0 +1,165 @@
+docker.io/linuxmintd/mint22-amd64:latest
+084013ed7f619ab7b8cb0fdaf5b24e2b00e773bf3de31d4a365a97879891fedb  pkg/1.4.3.deb
+0da46d7a7b252282ded5323f74319a10c1fa7271001d3b297b3def415c8c8f04  pkg/1.4.6.deb
+55fb8568d739a13ad400f1fb6fe20a1a2062a062ae1344702e940111a273a0ac  pkg/nightly.deb
+apt=0
+cat: /tmp/bus: No such file or directory
+9695fd5df5b55722687be589147774a3e20a5689f391ea0eecd6793387d1d5e3  /home/u/src/report.bin
+8acbf1d0887730109073ae14d7454b1bc95ef0036d8fb3b2c4e34ee3c7bfc277  /home/alice/src2/back.bin
+
+################ 1.4.3 on both sides, installed package and service on the controlled side
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=3233,fd=17))                   
+3060 /usr/bin/rustdesk --service
+3232 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+3233 /usr/share/rustdesk/rustdesk --server
+3236 /usr/share/rustdesk/rustdesk --tray
+lrwxrwxrwx 1 root root 28 Dec 29 02:41 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+root     /usr/bin/rustdesk --service
+root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --se
+alice    /usr/share/rustdesk/rustdesk --server
+alice    /usr/share/rustdesk/rustdesk --tray
+alice    /usr/share/rustdesk/rustdesk --cm
+text on the controlled side: text-a
+# file: controlling side -> controlled side
+copy
+file:///home/u/src/report.bin
+targets: TARGETS SAVE_TARGETS text/uri-list x-special/gnome-copied-files x-special/nautilus-clipboard dyn.com.rustdesk.owner 
+copy
+file:///tmp/RustDesk/cliprdr-server/report.bin
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-client type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+total 1
+-rw-r--r-- 1 alice alice 300000 Dec 29 02:40 report.bin
+pasted:
+9695fd5df5b55722687be589147774a3e20a5689f391ea0eecd6793387d1d5e3  /home/alice/dst/report.bin
+screen 1.4.3-13463-host-pasted: 1280x800 4129 colours mean=0.452358
+# file: controlled side -> controlling side
+pasted:
+8acbf1d0887730109073ae14d7454b1bc95ef0036d8fb3b2c4e34ee3c7bfc277  /home/u/dst2/back.bin
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-40-45.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-40-47.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-47.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-46.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-40-47.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-40-46.log
+
+################ 1.4.6 on both sides, installed package and service on the controlled side
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=7642,fd=35))                    
+7505 /usr/bin/rustdesk --service
+7641 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+7642 /usr/share/rustdesk/rustdesk --server
+7649 /usr/share/rustdesk/rustdesk --tray
+7755 /usr/share/rustdesk/rustdesk --cm
+lrwxrwxrwx 1 root root 28 Dec 29 02:43 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+root     /usr/bin/rustdesk --service
+root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --se
+alice    /usr/share/rustdesk/rustdesk --server
+alice    /usr/share/rustdesk/rustdesk --tray
+alice    /usr/share/rustdesk/rustdesk --cm
+text on the controlled side: text-a
+# file: controlling side -> controlled side
+copy
+file:///home/u/src/report.bin
+targets: TARGETS SAVE_TARGETS text/uri-list x-special/gnome-copied-files x-special/nautilus-clipboard dyn.com.rustdesk.owner 
+copy
+file:///tmp/RustDesk/cliprdr-server/report.bin
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-client type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+total 1
+-rw-r--r-- 1 alice alice 300000 Dec 29 02:40 report.bin
+pasted:
+9695fd5df5b55722687be589147774a3e20a5689f391ea0eecd6793387d1d5e3  /home/alice/dst/report.bin
+screen 1.4.6-13463-host-pasted: 1280x800 4129 colours mean=0.452359
+# file: controlled side -> controlling side
+pasted:
+8acbf1d0887730109073ae14d7454b1bc95ef0036d8fb3b2c4e34ee3c7bfc277  /home/u/dst2/back.bin
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-42-56.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-42-57.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-42-56.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+[2026-12-29 02:43:07.358373 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+[2026-12-29 02:43:07.553271 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+[2026-12-29 02:43:24.220722 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-40-56.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-42-58.log
+[2026-12-29 02:43:00.996039 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+[2026-12-29 02:43:01.188270 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-43-07.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-43-01.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-41-14.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-42-57.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-42-58.log
+
+################ nightly on both sides, installed package and service on the controlled side
+install=0
+Done!
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=12017,fd=22))                  
+11978 /usr/bin/rustdesk --service
+12016 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+12017 /usr/share/rustdesk/rustdesk --server
+12024 /usr/share/rustdesk/rustdesk --tray
+12133 /usr/share/rustdesk/rustdesk --cm
+lrwxrwxrwx 1 root root 28 Dec 29 02:45 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+root     /usr/bin/rustdesk --service
+root     sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --se
+alice    /usr/share/rustdesk/rustdesk --server
+alice    /usr/share/rustdesk/rustdesk --tray
+alice    /usr/share/rustdesk/rustdesk --cm
+text on the controlled side: text-a
+# file: controlling side -> controlled side
+copy
+file:///home/u/src/report.bin
+targets: TARGETS SAVE_TARGETS text/uri-list x-special/gnome-copied-files x-special/nautilus-clipboard dyn.com.rustdesk.owner 
+copy
+file:///tmp/RustDesk-1000/cliprdr-server/report.bin
+rustdesk-cliprdr-fs on /tmp/RustDesk-1000/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=1000,group_id=1000)
+total 1
+-rw-r--r-- 1 alice alice 300000 Dec 29 02:40 report.bin
+total 0
+pasted:
+9695fd5df5b55722687be589147774a3e20a5689f391ea0eecd6793387d1d5e3  /home/alice/dst/report.bin
+screen nightly-13463-host-pasted: 1280x800 4190 colours mean=0.452363
+# file: controlled side -> controlling side
+pasted:
+8acbf1d0887730109073ae14d7454b1bc95ef0036d8fb3b2c4e34ee3c7bfc277  /home/u/dst2/back.bin
+== /root/.local/share/logs/RustDesk/service/rustdesk_rCURRENT.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-45-07.log
+== /root/.local/share/logs/RustDesk/service/rustdesk_r2026-12-29_02-45-08.log
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log
+[2026-12-29 02:47:07.576179 +00:00] WARN [src/common.rs:1762] TCP proxy fallback also failed: Failed to connect to 127.0.0.1:21116: Connection refused (os error 111)
+[2026-12-29 02:47:07.576186 +00:00] ERROR [src/server/connection.rs:1885] Audit post dropped (attempt 3/3, 40.019097477s elapsed): reqwest::Error { kind: Request, url: "http://127.0.0.1:21114/api/audit/file", source: hyp
+[2026-12-29 02:47:12.540202 +00:00] WARN [src/common.rs:1748] HTTP POST to http://127.0.0.1:21114/api/audit/file failed or 5xx (result: Err("reqwest::Error { kind: Request, url: \"http://127.0.0.1:21114/api/audit/file\",
+[2026-12-29 02:47:12.540390 +00:00] WARN [src/common.rs:1762] TCP proxy fallback also failed: Failed to connect to 127.0.0.1:21116: Connection refused (os error 111)
+[2026-12-29 02:47:12.540410 +00:00] WARN [src/server/connection.rs:1894] Audit post failed (attempt 2/3): reqwest::Error { kind: Request, url: "http://127.0.0.1:21114/api/audit/file", source: hyper_util::client::legacy::
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-43-06.log
+[2026-12-29 02:43:07.358373 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+[2026-12-29 02:43:07.553271 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+[2026-12-29 02:43:24.220722 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-45-07.log
+[2026-12-29 02:45:07.875247 +00:00] ERROR [src/common.rs:728] test nat: Failed to connect to 127.0.0.1:21116: Connection refused (os error 111)
+== /home/alice/.local/share/logs/RustDesk/server/rustdesk_r2026-12-29_02-45-08.log
+[2026-12-29 02:45:12.333134 +00:00] WARN [src/common.rs:1669] HTTP POST to http://127.0.0.1:21114/api/sysinfo failed or 5xx (result: Err("reqwest::Error { kind: Request, url: \"http://127.0.0.1:21114/api/sysinfo\", sourc
+[2026-12-29 02:45:12.333497 +00:00] WARN [src/common.rs:1684] TCP proxy fallback also failed: Failed to connect to 127.0.0.1:21116: Connection refused (os error 111)
+[2026-12-29 02:45:12.339806 +00:00] WARN [src/common.rs:1669] HTTP POST to http://127.0.0.1:21114/api/heartbeat failed or 5xx (result: Err("reqwest::Error { kind: Request, url: \"http://127.0.0.1:21114/api/heartbeat\", s
+[2026-12-29 02:45:12.340033 +00:00] WARN [src/common.rs:1684] TCP proxy fallback also failed: Failed to connect to 127.0.0.1:21116: Connection refused (os error 111)
+[2026-12-29 02:45:12.340041 +00:00] WARN [src/hbbs_http/sync.rs:258] Heartbeat failed: reqwest::Error { kind: Request, url: "http://127.0.0.1:21114/api/heartbeat", source: hyper_util::client::legacy::Error(Connect, Conne
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-43-07.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-43-24.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-19.log
+== /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2026-12-29_02-45-11.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_rCURRENT.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-45-07.log
+== /home/alice/.local/share/logs/RustDesk/check-hwcodec-config/rustdesk_r2026-12-29_02-45-09.log
+exit=0 02:47:14
