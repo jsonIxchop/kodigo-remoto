@@ -1,0 +1,10 @@
+# 7354 and 3906: monitors that are larger than the desktop; 6121: a session on :100 whose type logind does not know
+. files/lib.sh; curl -fsSLo pkg/1.1.9.deb https://github.com/rustdesk/rustdesk/releases/download/1.1.9/rustdesk-1.1.9.deb; sha256sum pkg/1.1.9.deb; get 1.2.3; get nightly
+start ubuntu:22.04; docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get update -q >/dev/null; apt-get install -yq ${UB/libasound2t64/libasound2} python3 > /tmp/apt.log 2>&1; echo apt=\$?"; r user
+one() { local t=$1 d=$2; docker exec box sh -c "sed -i 's/:[0-9]*\$/$d/' /tmp/sess; cat /tmp/sess"; D=$d ux openbox; D=$d ux "xterm -geometry 90x30+20+20 -e bash -c 'cat > /tmp/typed'"; D=$d ux 'xsetroot -solid "#226622"'; sleep 2; [ -n "$PRE" ] && docker exec -u u -e DISPLAY=$d box bash -c "$PRE"
+  docker exec -u u ${ENVS} box bash /w/files/box.sh server $d | tail -1; py c1.py $V-$t $d; docker exec box bash -c "tail -3 /tmp/server.log | cut -c1-200"; }
+for V in 1.1.9 1.2.3 nightly; do echo; echo "################ $V"; r rd /w/pkg/$V.deb | tail -2
+echo "## 1840x1035 desktop on a 1920x1080 monitor (underscan)"; u x :87 -screen 0 1840x1035x24 >/dev/null; PRE='xrandr --setmonitor A 1920/600x1080/340+0+0 screen; xrandr --listmonitors | tail -1' one underscan :87
+echo "## two 1920x1080 areas on 2560x1440 monitors (viewport in smaller than the mode)"; u x :87 -screen 0 3840x1080x24 >/dev/null; PRE='xrandr --setmonitor A 2560/600x1440/340+0+0 screen; xrandr --setmonitor B 2560/600x1440/340+1920+0 none; xrandr --listmonitors | tail -2' one viewports :87
+echo "## three areas, the first monitor in its own mode"; u x :87 -screen 0 5760x1440x24 >/dev/null; PRE='xrandr --setmonitor A 1920/600x1080/340+0+0 screen; xrandr --setmonitor B 2560/600x1440/340+1920+0 none;  xrandr --setmonitor C 2560/600x1440/340+3840+0 none; xrandr --listmonitors | tail -3' one three :87
+for T in x11 unspecified tty; do echo "## display :100, logind says type=$T"; docker exec box sh -c "echo 'c2 1777 u $T :100' > /tmp/sess"; u x :100 -screen 0 1280x800x24 >/dev/null; ENVS="-e ST=" one type-$T :100; done; docker exec box sh -c "echo 'c2 1777 u x11 :87' > /tmp/sess"; done
