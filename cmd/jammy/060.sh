@@ -1,0 +1,5 @@
+. $HOME/w/src/files/lib.sh; guest gnome-shell
+one() { vm "export DEBIAN_FRONTEND=noninteractive; apt-get install -yq --allow-downgrades /root/$1.deb > /tmp/rd.log 2>&1; echo install=\$?; dpkg -l rustdesk | tail -1 | awk '{print \$3}'; systemctl stop rustdesk; pkill -x rustdesk; rm -rf /root/.config/rustdesk /home/alice/.config/rustdesk /home/alice/.local/share/logs; systemctl restart rustdesk"; sleep 10; opt "" 12 | grep 21118 | cut -c1-60; py cmwin.py $1-$2; vm 'f=$(ls -t /home/alice/.local/share/logs/RustDesk/cm/*.log | head -5); echo "manager crashes: $(grep -ah "ot signal" $f | wc -l)"; grep -ahA3 "ot signal" $f | head -4 | cut -c1-160'; }
+echo "################ 1.2.2, nomodeset: $(vm 'cat /proc/cmdline')"; one 1.2.2 nms2; echo "################ nightly, nomodeset"; one nightly nms2
+vm "rm -f /etc/default/grub.d/99-nomodeset.cfg; update-grub 2>&1 | tail -1"; rbt 70; vm 'cat /proc/cmdline; ls /dev/dri; loginctl show-session $(loginctl list-sessions --no-legend | grep alice | awk "{print \$1}" | tail -1) -p Type'; xs gnome-shell 'xrandr | grep connected'
+echo "################ 1.2.2, normal boot, X11"; one 1.2.2 kms2
