@@ -1,0 +1,15 @@
+Connection to 127.0.0.1 closed by remote host.
+BOOT_IMAGE=/boot/vmlinuz-5.15.0-208-generic root=UUID=b0119336-943d-49bb-b1c3-cda0cd9a95bb ro nomodeset console=ttyS0
+ls: cannot access '/dev/dri': No such file or directory
+ls: cannot access '/dev/fb*': No such file or directory
+Name=alice Type=x11 Class=user 
+Name=root Type=tty Class=user 
+root        1285    1283  1 02:40 tty2     00:00:00 /usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background 
+Dec 29 02:40:30 ubuntu gdm-autologin][1050]: pam_unix(gdm-autologin:session): session closed for user alice
+Dec 29 02:40:30 ubuntu gdm3[887]: Gdm: GdmDisplay: Session never registered, failing
+Dec 29 02:40:31 ubuntu gdm-autologin][1271]: gkr-pam: no password is available for user
+Dec 29 02:40:31 ubuntu gdm-autologin][1271]: pam_unix(gdm-autologin:session): session opened for user alice(uid=1000) by (uid=0)
+Dec 29 02:40:31 ubuntu gdm-autologin][1271]: gkr-pam: gnome-keyring-daemon started properly
+00:02.0 VGA compatible controller: Device 1234:1111 (rev 02)
+screen jam-boot: 1920x1080 30419 colours mean=0.282477
+exit=0 02:41:26
