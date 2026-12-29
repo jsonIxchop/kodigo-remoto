@@ -1,0 +1,39 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Removed "/etc/systemd/system/multi-user.target.wants/rustdesk.service".
+rustdesk-1.1.9-0.x86_64
+38642 bash -c rustdesk --server > /tmp/server.log 2>&1
+38663 rustdesk --server
+  Legacy: sent 43 characters in 5.2 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -72, max -69
+  GNOME Shell answers on D-Bus, ms: median 6, max 8 of 126
+  picture r9-119p-lower1 : no frames
+  Legacy: sent 46 characters in 5.6 s, the terminal got 46: 'the quick brown fox; 12345 (jumps) over 2home1' ended None
+  last character arrived -0.1 s after the last one was sent
+  GNOME Shell answers on D-Bus, ms: median 6, max 13 of 129
+  picture r9-119p-mixed1 : no frames
+  Legacy: sent 30 characters in 3.2 s, the terminal got 9: '   uro   ' ended None
+  last character arrived -0.4 s after the last one was sent
+  GNOME Shell answers on D-Bus, ms: median 6, max 58 of 106
+  picture r9-119p-accents1 : no frames
+  Legacy: sent 43 characters in 5.2 s, the terminal got 43: 'the quick brown fox jumps over the lazy dog' ended None
+  delay ms: median -71, max -68
+  GNOME Shell answers on D-Bus, ms: median 6, max 8 of 125
+  picture r9-119p-lower2 : no frames
+  Legacy: sent 46 characters in 5.5 s, the terminal got 46: 'the quick brown fox; 12345 (jumps) over 2home1' ended None
+  last character arrived -0.1 s after the last one was sent
+  GNOME Shell answers on D-Bus, ms: median 6, max 7 of 128
+  picture r9-119p-mixed2 : no frames
+  Legacy: sent 30 characters in 3.5 s, the terminal got 30: 'àéîõü ñç äöß ßuro àéîõü ñç äöß' ended None
+  last character arrived -0.1 s after the last one was sent
+  GNOME Shell answers on D-Bus, ms: median 6, max 8 of 109
+  picture r9-119p-accents2 : no frames
+screen r9-119p: 1280x800 494 colours mean=0.217073
+38642 bash -c rustdesk --server > /tmp/server.log 2>&1
+38663 rustdesk --server
+38886 python3 /usr/share/rustdesk/files/pynput_service.py /tmp/RustDesk/pynput_service
+INFO:TIS: new connection #4: e2eprobe
+INFO:TIS: scaleFactor 1
+INFO:TIS: new connection #5: e2eprobe
+INFO:TIS: scaleFactor 1
+INFO:TIS: new connection #6: e2eprobe
+exit=0 02:52:48
