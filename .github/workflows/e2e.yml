@@ -1,0 +1,42 @@
+name: e2e-lc-x11
+on:
+  push:
+    branches: ['e2e/lc-x11-c7']
+permissions: { contents: read }
+jobs:
+  t:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [ {s: xin, os: ubuntu-24.04}, {s: grab, os: ubuntu-24.04}, {s: img, os: ubuntu-24.04}, {s: arm, os: ubuntu-24.04-arm} ]
+    name: ${{ matrix.s }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set +e
+          bash files/${{ matrix.s }}.sh 2>&1 | tee result.txt
+          mkdir -p up; tar cz out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.s }}', path: up, retention-days: 3 }
+  win:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          set +e
+          mkdir -p out up py; export OUT="$(cygpath -w $PWD/out)" RD_PW=$(openssl rand -hex 8)
+          { pip install -q protobuf==5.29.3 grpcio-tools==1.71.0 zstandard 2>&1 | tail -1; cp files/*.py files/message.proto py/; cd py; python -m grpc_tools.protoc -I. --python_out=. message.proto
+          printf '<body style="margin:0"><img src="data:image/png;base64,%s" style="position:absolute;left:0;top:0;width:900px;height:900px">' "$(base64 -w0 ../files/i.png)" > i.html
+          for v in 1.2.6 nightly; do n=$v; [ $v = nightly ] && n=1.5.5; curl -fsSLo rd-$v.exe https://github.com/rustdesk/rustdesk/releases/download/$v/rustdesk-$n-x86_64.exe; sha256sum rd-$v.exe
+          echo "################ host $v"; C="$APPDATA/RustDesk/config"; taskkill //F //IM rustdesk.exe >/dev/null 2>&1; rm -rf "$C" "$LOCALAPPDATA/rustdesk"; mkdir -p "$C"
+          printf "password = '%s'\n" "$RD_PW" > "$C/RustDesk.toml"; printf "[options]\ndirect-server = 'Y'\ncustom-rendezvous-server = '127.0.0.1'\nallow-auto-update = 'N'\nverification-method = 'use-permanent-password'\n" > "$C/RustDesk2.toml"
+          (./rd-$v.exe --server >/dev/null 2>&1 &); sleep 25; tasklist | grep -i rustdesk; netstat -ano | grep 21118 | head -2; timeout 240 python win.py; mkdir -p ../out/$v; mv ../out/*.png ../out/*.bin ../out/$v/ 2>/dev/null; done; cd ..; } 2>&1 | tee result.txt
+          tar cz out | openssl smime -encrypt -aes256 -binary -outform DER -out up/out.tgz.p7 files/cert.pem; cp result.txt up/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: r-win, path: up, retention-days: 3 }
