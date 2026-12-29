@@ -1,0 +1,33 @@
+name: e2e-lc-x11-w2
+on:
+  push:
+    branches: ['e2e/lc-x11-w2']
+    paths: ['.github/workflows/loop.yml']
+permissions: { contents: write }
+jobs:
+  vm:
+    strategy:
+      fail-fast: false
+      matrix: { g: [focal, deb12] }
+    name: ${{ matrix.g }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: command loop
+        env: { GH_TOKEN: '${{ github.token }}', BR: e2e/lc-x11-w2, G: '${{ matrix.g }}' }
+        run: |
+          set +e +u
+          W=$HOME/w; mkdir -p $W/out $W/pic; cd $W
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name e2e; git config --global user.email e2e@localhost
+          git init -q src && git -C src remote add origin "$REPO"; git init -q outrepo && git -C outrepo remote add origin "$REPO"; touch done.txt
+          push_out() { tar cz pic | openssl smime -encrypt -aes256 -binary -outform DER -out out/pic.p7 src/files/cert.pem; rsync -a --delete --exclude .git out/ outrepo/; git -C outrepo add -A; git -C outrepo commit -qm "out $(date -u +%T)" --allow-empty; git -C outrepo push -qf origin HEAD:refs/heads/${BR}-out-${G}; }
+          end=$((SECONDS + 225*60))
+          while [ $SECONDS -lt $end ]; do
+            git -C src fetch -q origin "$BR" && git -C src checkout -q -f FETCH_HEAD
+            for f in $(ls src/cmd/$G/*.sh 2>/dev/null | sort); do n=$(basename $f .sh); grep -qx $n done.txt && continue
+              echo $n >> done.txt; timeout 1800 bash $f > out/$n.log 2>&1; echo "exit=$? $(date -u +%T)" >> out/$n.log; push_out; done
+            [ -f src/cmd/STOP ] || [ -f src/cmd/$G/STOP ] && break
+            sleep 8
+          done
+          push_out
