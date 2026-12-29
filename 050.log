@@ -1,0 +1,44 @@
+connected
+connected
+kscreen.doctor: Set output position QPoint(1280,0)
+[01;32mOutput: [0;0m1 Virtual-1 a774a6f3-137a-4122-8e83-1709ee350d0f
+[01;33m	Geometry: [0;0m0,0 1280x800
+[01;32mOutput: [0;0m2 Virtual-2 eae81130-d961-4764-bec0-711968cf8edc
+[01;33m	Geometry: [0;0m1280,0 1280x800
+
+################ 1.4.3, two outputs
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=52860,fd=40))                   
+  displays [(0, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 52860 /usr/share/rustdesk/rustdesk --server
+screen 1.4.3-13379c: 1280x800 57462 colours mean=0.450228
+  displays [(0, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 62562 /usr/share/rustdesk/rustdesk --server
+  displays [(0, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 62562 /usr/share/rustdesk/rustdesk --server
+  displays [(0, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 69221 /usr/share/rustdesk/rustdesk --server
+_usr_share_kconf_update_migrate-calendar-to-plugin-id.py.1000.crash
+
+################ nightly, two outputs
+install=0
+LISTEN 0      128                *:21118            *:*    users:(("rustdesk",pid=70610,fd=25))                   
+  displays [(1280, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 70610 /usr/share/rustdesk/rustdesk --server
+screen nightly-13379c: 1280x800 57714 colours mean=0.449354
+  displays [(1280, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 73620 /usr/share/rustdesk/rustdesk --server
+  displays [(1280, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 73620 /usr/share/rustdesk/rustdesk --server
+  displays [(1280, 0, 1280, 800)] ended None
+  40 taps, still connected
+  server: 74689 /usr/share/rustdesk/rustdesk --server
+_usr_share_kconf_update_migrate-calendar-to-plugin-id.py.1000.crash
+exit=255 03:02:47
