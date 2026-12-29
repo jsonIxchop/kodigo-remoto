@@ -182,22 +182,121 @@ cambiar(
         1,
     ),
 )
-# Acerca de: se conserva el aviso de copyright original (AGPL) y se enlaza el codigo.
+SECCIONES = "flutter/lib/desktop/pages/desktop_setting_page.dart"
+
+
+def cambiar_tramo(archivo, inicio, fin, nuevo):
+    """Cambia desde `inicio` hasta justo antes de `fin`; los dos deben ser unicos."""
+    texto = (RAIZ / archivo).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    for marca in (inicio, fin):
+        if texto.count(marca) != 1:
+            raise SystemExit(f"{archivo}: esperaba 1 de {marca!r}, hay {texto.count(marca)}")
+    tramo = texto[texto.index(inicio):texto.index(fin)]
+    if not tramo:
+        raise SystemExit(f"{archivo}: tramo vacio en {inicio!r}")
+    cambiar(archivo, (tramo, nuevo, 1))
+
+
+# Acerca de, en ingles: se conserva el copyright original (AGPL) y se enlazan codigo y licencia.
+cambiar_tramo(
+    SECCIONES,
+    "      const linkStyle = TextStyle(decoration: TextDecoration.underline);\n",
+    "//#endregion\n\n//#region components\n",
+    f"""      return SingleChildScrollView(
+        child: KodigoAcerca(
+          version: version,
+          fecha: buildDate,
+          huella: fingerprint,
+          id: myId,
+          licencia: license,
+          anio: DateTime.now().year,
+          onFuente: () => launchUrlString('{FUENTE}'),
+          onLicencia: () => launchUrlString('{LICENCIA}'),
+          onPrivacidad: () => launchUrlString('{PRIVACIDAD}'),
+          onSitio: () => launchUrlString('{SITIO}'),
+        ),
+      );
+    }});
+  }}
+}}
+
+""",
+)
+# Las secciones de Ajustes se abren dentro de la pantalla de inicio: sin menu lateral ni tarjetas grises.
+cambiar_tramo(
+    SECCIONES,
+    "Widget _Card(\n",
+    "// ignore: non_constant_identifier_names\nWidget _OptionCheckBox(\n",
+    """Widget _Card(
+    {required String title,
+    required List<Widget> children,
+    List<Widget>? title_suffix}) {
+  return KodigoBloque(
+    titulo: translate(title),
+    extra: title_suffix ?? const [],
+    children: children,
+  );
+}
+
+""",
+)
 cambiar(
-    "flutter/lib/desktop/pages/desktop_setting_page.dart",
+    SECCIONES,
     (
-        "              Container(\n                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),",
-        "              InkWell(\n                  onTap: () {\n"
-        f"                    launchUrlString('{FUENTE}');\n"
-        "                  },\n                  child: Text(\n"
-        f"                    'Software libre modificado, licencia AGPL-3.0. Ver código fuente',\n"
-        "                    style: linkStyle,\n                  ).marginSymmetric(vertical: 4.0)),\n"
-        "              Container(\n                decoration: const BoxDecoration(color: Color(0xFF1B3054)),",
+        "import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';",
+        "import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';\n"
+        "import 'package:flutter_hbb/desktop/pages/kodigo_ui.dart';",
         1,
     ),
-    ("launchUrlString('https://rustdesk.com/privacy.html')", f"launchUrlString('{PRIVACIDAD}')", 1),
-    ("launchUrlString('https://rustdesk.com')", f"launchUrlString('{SITIO}')", 1),
-    ("translate('Slogan_tip')", "'KODIGO | Innovación y Desarrollo'", 1),
+    ("          SizedBox(\n            width: _kTabWidth,", "          if (isWeb) SizedBox(\n            width: _kTabWidth,", 1),
+    ("          const VerticalDivider(width: 1),", "          if (isWeb) const VerticalDivider(width: 1),", 1),
+    ("const double _kCardLeftMargin = 15;", "const double _kCardLeftMargin = 0;", 1),
+    ("const double _kContentHMargin = 15;", "const double _kContentHMargin = 0;", 1),
+    ("const double _kCheckBoxLeftMargin = 10;", "const double _kCheckBoxLeftMargin = 0;", 1),
+    ("const double _kRadioLeftMargin = 10;", "const double _kRadioLeftMargin = 0;", 1),
+    ("contentPadding: EdgeInsets.symmetric(horizontal: 16),", "contentPadding: EdgeInsets.zero,", 1),
+    ("const Divider(height: 1, indent: 16, endIndent: 16)", "const Divider(height: 1)", 1),
+    # Etiquetas largas: bajan de linea en vez de salirse.
+    (
+        "      Text(\n        '${translate(label)}: ',\n"
+        "        style: TextStyle(color: disabledTextColor(context, enabled)),\n      ),",
+        "      Flexible(\n          child: Text(\n        '${translate(label)}: ',\n"
+        "        style: TextStyle(color: disabledTextColor(context, enabled)),\n      )),",
+        1,
+    ),
+)
+# Las listas desplegables toman la letra del tema.
+cambiar(
+    "flutter/lib/common.dart",
+    (
+        "            style: TextStyle(\n                color: enabled\n"
+        "                    ? Theme.of(context).textTheme.titleMedium?.color",
+        "            style: TextStyle(\n"
+        "                fontFamily: Theme.of(context).textTheme.titleMedium?.fontFamily,\n"
+        "                color: enabled\n"
+        "                    ? Theme.of(context).textTheme.titleMedium?.color",
+        1,
+    ),
+)
+# La ventana principal, sus cuadros y el instalador usan la letra y los colores de Kodigo.
+cambiar(
+    "flutter/lib/main.dart",
+    (
+        "import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';",
+        "import 'package:flutter_hbb/desktop/pages/desktop_tab_page.dart';\n"
+        "import 'package:flutter_hbb/desktop/pages/kodigo_ui.dart';",
+        1,
+    ),
+    (
+        "          theme: MyTheme.lightTheme,\n",
+        "          theme: isDesktop\n              ? kodigoTema(MyTheme.lightTheme)\n              : MyTheme.lightTheme,\n",
+        1,
+    ),
+    (
+        "const InstallPage(), ",
+        "Theme(data: kodigoTema(MyTheme.lightTheme), child: const InstallPage()), ",
+        1,
+    ),
 )
 cambiar("flutter/lib/desktop/pages/install_page.dart", ("https://rustdesk.com/privacy.html", LICENCIA, 2))
 cambiar("flutter/lib/desktop/pages/connection_page.dart", ("https://rustdesk.com/pricing", SITIO, 1))
