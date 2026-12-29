@@ -1,0 +1,13 @@
+ds() { docker exec -u u -e DISPLAY=:87 ctl bash -c 'export DBUS_SESSION_BUS_ADDRESS=$(cat /tmp/bus) XDG_RUNTIME_DIR=/run/user/$(id -u) LIBGL_ALWAYS_SOFTWARE=1; '"$1"; }
+db() { docker exec -d -u u -e DISPLAY=:87 ctl bash -c 'export DBUS_SESSION_BUS_ADDRESS=$(cat /tmp/bus) XDG_RUNTIME_DIR=/run/user/$(id -u) LIBGL_ALWAYS_SOFTWARE=1; '"$1"; }
+cshot() { docker cp ctl:/fb/Xvfb_screen0 /tmp/s.xwd >/dev/null 2>&1 && convert xwd:/tmp/s.xwd $P/$1.png; }
+ctl_install() { docker exec ctl bash -c 'umount -l /tmp/RustDesk*/cliprdr* 2>/dev/null; pkill nemo; pkill -x rustdesk; rm -rf /tmp/RustDesk*'; docker exec ctl bash /w/files/box.sh rd /w/pkg/$1.deb >/dev/null; docker exec -u u ctl bash /w/files/box.sh x :87 -screen 0 1280x900x24 >/dev/null; db openbox; }
+ctl_connect() { docker exec ctl bash -c 'pkill nemo; pkill -x rustdesk'; sleep 2; db "rustdesk --connect 127.0.0.1 --password $RD_PW > /tmp/ui.log 2>&1"; sleep ${1:-22}; }
+fuse_state() { vm 'ls -ld /tmp/RustDesk* /tmp/RustDesk*/cliprdr* 2>&1 | cut -c1-140; mount | grep -i cliprdr | cut -c1-140; ps -eo user,args | grep "[r]ustdesk --server" | grep -v sudo | cut -c1-80'; }
+# copies a new file on the controlling side and pastes it in Nemo on the controlled side
+paste_there() { ds 'pkill nemo; head -c 300000 /dev/urandom > ~/src/report.bin; sha256sum ~/src/report.bin | cut -c1-16'; xs nemo-desktop 'pkill -x nemo; rm -rf ~/dst; mkdir ~/dst'; db 'nemo --no-desktop ~/src'; sleep 6
+  ds 'w=$(xdotool search --onlyvisible --name "^src$" | tail -1); xdotool windowactivate --sync $w; sleep 1; xdotool key ctrl+a; sleep 1; xdotool key ctrl+c'; sleep 6; xs nemo-desktop 'echo "offered: $(timeout 8 xclip -selection clipboard -o -t x-special/gnome-copied-files 2>&1 | tr "\n" " ")"'
+  xbg nemo-desktop 'nemo --no-desktop ~/dst'; sleep 7; xs nemo-desktop 'w=$(xdotool search --onlyvisible --name "^dst$" | tail -1); xdotool windowactivate --sync $w; sleep 1; xdotool key ctrl+v; sleep 10; echo "pasted: $(sha256sum ~/dst/* 2>&1 | cut -c1-60)"'; shot $1; }
+paste_here() { xbg nemo-desktop 'pkill -x nemo; sleep 1; head -c 200000 /dev/urandom > ~/src2/back.bin; nemo --no-desktop ~/src2'; sleep 7; ds 'pkill nemo; rm -rf ~/dst2; mkdir ~/dst2'
+  xs nemo-desktop 'sha256sum ~/src2/back.bin | cut -c1-16; w=$(xdotool search --onlyvisible --name "^src2$" | tail -1); xdotool windowactivate --sync $w; sleep 1; xdotool key ctrl+a; sleep 1; xdotool key ctrl+c'; sleep 6
+  db 'nemo --no-desktop ~/dst2'; sleep 6; ds 'w=$(xdotool search --onlyvisible --name "^dst2$" | tail -1); xdotool windowactivate --sync $w; sleep 1; xdotool key ctrl+v; sleep 10; echo "pasted on the controlling side: $(sha256sum ~/dst2/* 2>&1 | cut -c1-60)"'; }
