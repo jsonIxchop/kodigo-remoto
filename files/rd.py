@@ -57,7 +57,7 @@ class Conn:
         first = hashlib.sha256(os.environ['RD_PW'].encode() + msg.hash.salt.encode()).digest()
         lr = pb.LoginRequest(
             username='127.0.0.1', password=hashlib.sha256(first + msg.hash.challenge.encode()).digest(),
-            my_id=my_id, my_name=my_id, session_id=secrets.randbits(63) + 1, version='1.5.5', my_platform='Linux',
+            my_id=my_id, my_name=my_id, session_id=secrets.randbits(63) + 1, version='1.5.5', my_platform=os.environ.get('RD_PLATFORM', 'Linux'),
             option=pb.OptionMessage(supported_decoding=pb.SupportedDecoding(ability_vp8=1, prefer=pb.SupportedDecoding.VP8),
                                     disable_audio=pb.OptionMessage.Yes))
         if kind == 'file':
