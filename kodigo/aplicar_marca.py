@@ -178,12 +178,29 @@ cambiar(
         1,
     ),
 )
+# Icono de la ventana al tamano exacto de la barra de tareas (24 px al 100%), para que no salga borroso.
+cambiar(
+    "flutter/windows/runner/win32_window.cpp",
+    (
+        "  g_custom_icon_ = (HICON)LoadImageW(\n      nullptr, icon_path.c_str(), IMAGE_ICON, 0, 0,\n"
+        "      LR_LOADFROMFILE | LR_DEFAULTSIZE);",
+        "  HDC screen = GetDC(nullptr);\n"
+        "  int icon_size = MulDiv(24, GetDeviceCaps(screen, LOGPIXELSX), 96);\n"
+        "  ReleaseDC(nullptr, screen);\n"
+        "  g_custom_icon_ = (HICON)LoadImageW(\n      nullptr, icon_path.c_str(), IMAGE_ICON, icon_size, icon_size,\n"
+        "      LR_LOADFROMFILE);",
+        1,
+    ),
+)
 # El acceso directo del escritorio se llama "KODIGO REMOTO", con espacio.
 cambiar(
     "src/platform/windows.rs",
     (
         r'"copy /Y \"{}\\{}.lnk\" \"%PUBLIC%\\Desktop\\\"",',
-        rf'"copy /Y \"{{}}\\{{}}.lnk\" \"%PUBLIC%\\Desktop\\{NOMBRE}.lnk\"",',
+        rf'"copy /Y \"{{}}\\{{}}.lnk\" \"%PUBLIC%\\Desktop\\{NOMBRE}.lnk\"\n'
+        # Quita el acceso directo de versiones anteriores y refresca los iconos guardados por Windows.
+        r'if exist \"%PUBLIC%\\Desktop\\KODIGO-REMOTO.lnk\" del /f /q \"%PUBLIC%\\Desktop\\KODIGO-REMOTO.lnk\"\n'
+        r'start \"\" ie4uinit.exe -show\n",',
         1,
     ),
     (
@@ -195,7 +212,8 @@ cambiar(
 )
 
 for origen, destinos in {
-    "icon.ico": ["res/icon.ico", "res/tray-icon.ico", "flutter/windows/runner/resources/app_icon.ico", "flutter/assets/icon.ico"],
+    "icon.ico": ["res/icon.ico", "flutter/windows/runner/resources/app_icon.ico", "flutter/assets/icon.ico"],
+    "tray-icon.ico": ["res/tray-icon.ico"],
     "icon.png": ["res/icon.png", "flutter/assets/icon.png"],
     "logo_light.png": ["flutter/assets/logo_light.png"],
     "logo_dark.png": ["flutter/assets/logo_dark.png"],
