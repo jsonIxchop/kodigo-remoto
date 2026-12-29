@@ -26,7 +26,8 @@ if mode == 'dump' or not nodes:
         print('  ' * d + f'[{r}] {n!r}')
     print('nodes', len(nodes))
 if mode == 'focus':
-    cards = [x for x in nodes if 'Virtual-1' in x[3] or ('Virtual' in x[3] and x[2] != 'label')]
+    cards = [x for x in nodes if x[2] == 'check box' and '(Virtual-' in x[3]]
+    if len(sys.argv) > 2: cards = [x for x in cards if '(%s)' % sys.argv[2] in x[3]]
     print('cards', [(r, n) for _, _, r, n in cards])
     if cards:
         print('focus', cards[-1][2], cards[-1][3], cards[-1][1].get_component_iface().grab_focus())

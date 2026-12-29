@@ -52,6 +52,7 @@ rlogs() { vm "for f in \$(find /root/.local/share/logs /home/alice/.local/share/
 guest() { vmcp $F/xs $F/reader.py root@127.0.0.1:/usr/local/bin/; vm 'chmod 755 /usr/local/bin/xs /usr/local/bin/reader.py'; export SESSION=$1; }
 xs() { vm "xs '$1' $(printf %q "$2")"; }
 xbg() { vm "setsid xs '$1' $(printf %q "$2") >/tmp/xbg.log 2>&1 </dev/null &"; }
-# picker <seconds>: answers the KDE portal's screen dialog while it is on the screen
+# picker <seconds> <output>: answers the KDE portal's screen dialog while it is on the screen
 picker() { local e=$((SECONDS + $1)) n; vmcp $F/kde-picker.py root@127.0.0.1:/usr/local/bin/; vm 'chmod 755 /usr/local/bin/kde-picker.py'
-  while [ $SECONDS -lt $e ]; do n=$(xs plasmashell 'timeout 20 python3 /usr/local/bin/kde-picker.py dump' 2>/dev/null); if echo "$n" | grep -q "\[button\]\|\[push button\]"; then echo "$n" > $O/picker.txt; shot picker-$RANDOM; xs plasmashell 'timeout 20 python3 /usr/local/bin/kde-picker.py focus' | tail -2; sleep 1; mon sendkey spc; sleep 1; xs plasmashell 'timeout 20 python3 /usr/local/bin/kde-picker.py share' | tail -2; sleep 3; fi; sleep 1; done; }
+  while [ $SECONDS -lt $e ]; do n=$(xs plasmashell 'timeout 20 python3 /usr/local/bin/kde-picker.py dump' 2>/dev/null); if echo "$n" | grep -q "'Share'"; then echo "$n" > $O/picker.txt; xs plasmashell "timeout 20 python3 /usr/local/bin/kde-picker.py focus $2" | tail -2; sleep 1; mon sendkey spc; sleep 1; shot picker-$((SECONDS)); xs plasmashell 'timeout 20 python3 /usr/local/bin/kde-picker.py share' | tail -1; sleep 4; fi; sleep 1; done; }
+rlogs() { vm "for f in \$(find /root/.local/share/logs /home/alice/.local/share/logs -name '*.log' -mmin -${2:-4} 2>/dev/null | grep -v hwcodec); do grep -aE 'ERROR|WARN|panic|Failed|ot signal' \$f | grep -vE '21116|21114|heartbeat|udit|STUN|cuda|IPv6|manager exit' | tail -${1:-8} | cut -c1-230 | sed \"s#^#\$(basename \$(dirname \$f)): #\"; done"; }
