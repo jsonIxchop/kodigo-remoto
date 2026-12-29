@@ -1,0 +1,12 @@
+. files/lib.sh; get 1.3.0; get nightly; get 1.2.1
+t() { docker exec box bash -c '
+export DISPLAY=:87 XDG_RUNTIME_DIR=/run/user/0; mkdir -p $XDG_RUNTIME_DIR; pgrep Xvfb >/dev/null || { Xvfb :87 -screen 0 1280x800x24 >/dev/null 2>&1 & sleep 2; }
+pgrep -f "dbus-daemon --system" >/dev/null || { mkdir -p /run/dbus; dbus-daemon --system --fork; /usr/lib/accountsservice/accounts-daemon >/dev/null 2>&1 & sleep 1; }
+for i in 1 2 3; do timeout 25 dbus-run-session gnome-control-center '$1' >/tmp/gcc.log 2>&1; echo "  gnome-control-center '$1' run $i: exit $? (124 = still open after 25 s)"; done; grep -vE "^$" /tmp/gcc.log | tail -5 | cut -c1-200'; }
+echo "################ 9323: Ubuntu 20.04 Settings > Users"
+start ubuntu:20.04; docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get update -q >/dev/null; apt-get install -yq gnome-control-center accountsservice xvfb dbus-x11 procps gstreamer1.0-plugins-base gstreamer1.0-plugins-good >/tmp/apt.log 2>&1; echo apt=\$?; dpkg -l | grep -E 'gnome-control-center |pipewire|cheese' | awk '{print \$2,\$3}'"
+echo "# before"; t user-accounts
+for v in 1.3.0 nightly; do echo "# after installing $v"; docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get install -yq /w/pkg/$v.deb >/tmp/rd.log 2>&1; echo install=\$?; grep -A3 'NEW packages' /tmp/rd.log | head -5; dpkg -l | grep -i pipewire | awk '{print \$1,\$2,\$3}'"; t user-accounts; done
+echo "# with the pipewire package"; docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get install -yq pipewire >/dev/null 2>&1; echo \$?"; t user-accounts
+echo; echo "################ 5245: a PulseAudio + Bluetooth system"
+for img in kalilinux/kali-rolling debian:12 debian:13; do for v in 1.2.1 nightly; do start $img; docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get update -q >/dev/null 2>&1; apt-get install -yq pulseaudio pulseaudio-module-bluetooth pavucontrol >/tmp/apt.log 2>&1; echo apt=\$?; f() { dpkg -l | awk '/^ii/{print \$2}' | sed 's/:.*//' | grep -E 'pulse|pipewire|wireplumber|bluez|spa' | sort; }; f > /tmp/a; apt-get install -yq /w/pkg/$v.deb >/tmp/rd.log 2>&1; echo 'install $v:' \$?; tail -2 /tmp/rd.log | cut -c1-160; f > /tmp/b; echo removed: \$(comm -23 /tmp/a /tmp/b); echo added: \$(comm -13 /tmp/a /tmp/b); echo still: \$(grep -E '^pulseaudio' /tmp/b); ls /usr/lib/systemd/user/*pipewire* /usr/lib/systemd/user/*wireplumber* 2>/dev/null; ls -R /etc/systemd/user 2>/dev/null | grep -E 'pipewire|wireplumber|pulse'"; done; done
