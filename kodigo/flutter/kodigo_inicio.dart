@@ -23,7 +23,7 @@ const _whatsapp = '50238460334';
 const _tienda = 'https://somoskodigo.com';
 const _fuenteCodigo =
     'https://github.com/jsonIxchop/kodigo-remoto/tree/kodigo';
-const _opcionVentana = 'kodigo-ventana';
+const _opcionVentana = 'kodigo-ventana-2';
 
 class KodigoInicio extends StatefulWidget {
   final String error;
@@ -80,6 +80,9 @@ class _KodigoInicioState extends State<KodigoInicio> with WindowListener {
     // Solo la primera vez: la ventana guardada de versiones anteriores era mas chica.
     if (bind.mainGetLocalOption(key: _opcionVentana) != 'Y') {
       await bind.mainSetLocalOption(key: _opcionVentana, value: 'Y');
+      // Despues de que RustDesk restaura el tamano guardado.
+      await Future.delayed(const Duration(milliseconds: 1500));
+      if (!mounted) return;
       final tam = await windowManager.getSize();
       if (tam.width < 960 || tam.height < 620) {
         await windowManager.setSize(const Size(960, 620));

@@ -595,6 +595,8 @@ class KodigoInicioVista extends StatelessWidget {
   }
 
   Widget _pie() => Row(children: [
+        Expanded(
+            child: Row(children: [
         if (vista == KodigoVista.inicio) ...[
           Container(
               width: 11,
@@ -621,7 +623,7 @@ class KodigoInicioVista extends StatelessWidget {
             ),
           ],
         ],
-        const Spacer(),
+        ])),
         _Boton(
           onTap: onTienda,
           radio: 10,
