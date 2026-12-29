@@ -9,7 +9,7 @@ jobs:
   t:
     strategy:
       fail-fast: false
-      matrix: { include: [ { t: i3, r: ubuntu-24.04 }, { t: unclutter, r: ubuntu-24.04 }, { t: qtile, r: ubuntu-24.04 }, { t: kodi, r: ubuntu-24.04 } ] }
+      matrix: { include: [ { t: armfonts, r: ubuntu-24.04-arm }, { t: armgl, r: ubuntu-24.04-arm }, { t: armkeys, r: ubuntu-24.04-arm }, { t: theme, r: ubuntu-24.04 }, { t: winhost, r: ubuntu-24.04 }, { t: rocky8, r: ubuntu-24.04 } ] }
     name: ${{ matrix.t }}
     runs-on: ${{ matrix.r || 'ubuntu-24.04' }}
     timeout-minutes: 60
