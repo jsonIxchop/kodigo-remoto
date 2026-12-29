@@ -1,0 +1,14 @@
+host-apt=0
+-rw-r--r-- 1 runner runner 704048128 Dec 29 02:29 base.img
+status: done
+5.15.0-208-generic
+Ubuntu 22.04.5 LTS
+apt=0
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+done
+Created symlink /etc/systemd/system/default.target → /lib/systemd/system/graphical.target.
+BOOT_IMAGE=/boot/vmlinuz-5.15.0-208-generic root=UUID=b0119336-943d-49bb-b1c3-cda0cd9a95bb ro nomodeset console=ttyS0
+ls: cannot access '/dev/dri': No such file or directory
+Name=root Type=tty Class=user 
+screen jam-boot: 720x400 2 colours mean=0.00668015
+exit=0 02:36:41
