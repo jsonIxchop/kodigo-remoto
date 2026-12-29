@@ -15,6 +15,7 @@ const kVerde = Color(0xFF1E8A5F);
 const _fuente = 'Sora';
 
 const kCompacto = 560.0;
+const kAltoVentana = 38.0;
 
 enum KodigoVista { inicio, ayuda, ajustes }
 
@@ -119,6 +120,87 @@ class _Boton extends StatelessWidget {
   }
 }
 
+/// Botones de la ventana (minimizar, maximizar, cerrar) sobre el contenido, sin barra gris.
+class KodigoBotonesVentana extends StatelessWidget {
+  final bool maximizada;
+  final VoidCallback onMinimizar;
+  final VoidCallback onMaximizar;
+  final VoidCallback onCerrar;
+  const KodigoBotonesVentana(
+      {super.key,
+      required this.maximizada,
+      required this.onMinimizar,
+      required this.onMaximizar,
+      required this.onCerrar});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(0, 6, 8, 0),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          _BotonVentana('Minimizar', '<path d="M7 12h10"/>', onMinimizar),
+          const SizedBox(width: 2),
+          _BotonVentana(
+              maximizada ? 'Restaurar' : 'Maximizar',
+              maximizada
+                  ? '<rect x="7" y="9" width="8" height="8" rx="2"/><path d="M10 7h5a2 2 0 0 1 2 2v5"/>'
+                  : '<rect x="7" y="7" width="10" height="10" rx="2"/>',
+              onMaximizar),
+          const SizedBox(width: 2),
+          _BotonVentana('Cerrar', '<path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/>',
+              onCerrar,
+              cerrar: true),
+        ]),
+      );
+}
+
+class _BotonVentana extends StatefulWidget {
+  final String pista;
+  final String trazo;
+  final VoidCallback onTap;
+  final bool cerrar;
+  const _BotonVentana(this.pista, this.trazo, this.onTap,
+      {this.cerrar = false});
+
+  @override
+  State<_BotonVentana> createState() => _BotonVentanaState();
+}
+
+class _BotonVentanaState extends State<_BotonVentana> {
+  var _encima = false;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: widget.pista,
+        waitDuration: const Duration(seconds: 1),
+        child: MouseRegion(
+          onEnter: (_) => setState(() => _encima = true),
+          onExit: (_) => setState(() => _encima = false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              width: 40,
+              height: 30,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: !_encima
+                    ? Colors.transparent
+                    : widget.cerrar
+                        ? const Color(0xFFD13438)
+                        : const Color(0xFFE3E9F3),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: KodigoIcono(widget.trazo,
+                  tam: 22,
+                  grosor: 1.6,
+                  color: _encima && widget.cerrar ? Colors.white : kAzul),
+            ),
+          ),
+        ),
+      );
+}
+
 class KodigoInicioVista extends StatelessWidget {
   final KodigoVista vista;
   final String miId;
@@ -221,7 +303,7 @@ class KodigoInicioVista extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: c.maxHeight),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 32, 28, 30),
+              padding: const EdgeInsets.fromLTRB(28, 40, 28, 30),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -322,7 +404,7 @@ class KodigoInicioVista extends StatelessWidget {
         children: [
           Expanded(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(lado, compacto ? 28 : 40, lado, 0),
+              padding: EdgeInsets.fromLTRB(lado, 52, lado, 0),
               child: switch (vista) {
                 KodigoVista.inicio => _inicio(compacto),
                 KodigoVista.ayuda => _ayuda(),

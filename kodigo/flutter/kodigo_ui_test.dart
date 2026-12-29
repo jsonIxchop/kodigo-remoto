@@ -22,7 +22,9 @@ Widget _app(KodigoVista vista,
         void Function(String)? toque}) =>
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: KodigoInicioVista(
+      home: Stack(children: [
+        Positioned.fill(
+            child: KodigoInicioVista(
         vista: vista,
         miId: '1 841 575 754',
         copiado: false,
@@ -52,7 +54,18 @@ Widget _app(KodigoVista vista,
         onPedirPermiso: (_) => toque?.call('permiso'),
         onMasAjustes: () => toque?.call('mas'),
         onFuente: () => toque?.call('fuente'),
-      ),
+        )),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: KodigoBotonesVentana(
+            maximizada: false,
+            onMinimizar: () => toque?.call('min'),
+            onMaximizar: () => toque?.call('max'),
+            onCerrar: () => toque?.call('cerrar'),
+          ),
+        ),
+      ]),
     );
 
 void main() {
@@ -82,8 +95,8 @@ void main() {
         find.byType(MaterialApp), matchesGoldenFile('kodigo/$nombre.png'));
   }
 
-  const normal = Size(960, 592);
-  const chica = Size(760, 452);
+  const normal = Size(960, 620);
+  const chica = Size(760, 480);
 
   testWidgets('inicio', (t) => foto(t, 'inicio', normal, _app(KodigoVista.inicio)));
   testWidgets('primera vez', (t) => foto(t, 'primera_vez', normal,
@@ -108,11 +121,13 @@ void main() {
     await t.tap(find.byTooltip('Copiar ID'));
     await t.tap(find.byTooltip('Cambiar contraseña'));
     await t.tap(find.byTooltip('Ajustes'));
+    await t.tap(find.byTooltip('Minimizar'));
+    await t.tap(find.byTooltip('Cerrar'));
     await t.enterText(find.byType(TextField), '123');
     await t.testTextInput.receiveAction(TextInputAction.go);
     expect(toques, [
       'conectar', 'archivos', 'ayuda', 'tienda', '111 222 333',
-      'copiar', 'girar', 'ajustes', 'conectar'
+      'copiar', 'girar', 'ajustes', 'min', 'cerrar', 'conectar'
     ]);
   });
 }
