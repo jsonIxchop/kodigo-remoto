@@ -25,11 +25,15 @@ AQUI = Path(__file__).resolve().parent
 def cambiar(archivo, *pares):
     ruta = RAIZ / archivo
     texto = ruta.read_bytes().decode("utf-8")
+    crlf = "\r\n" in texto  # git en Windows convierte los saltos de linea
+    texto = texto.replace("\r\n", "\n")
     for viejo, nuevo, veces in pares:
         n = texto.count(viejo)
         if n != veces:
             raise SystemExit(f"{archivo}: esperaba {veces} de {viejo!r}, hay {n}")
         texto = texto.replace(viejo, nuevo)
+    if crlf:
+        texto = texto.replace("\n", "\r\n")
     ruta.write_bytes(texto.encode("utf-8"))
     print("ok", archivo)
 
