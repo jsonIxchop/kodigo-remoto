@@ -1,0 +1,53 @@
+################ 1.2.2, nomodeset: BOOT_IMAGE=/boot/vmlinuz-5.15.0-208-generic root=UUID=b0119336-943d-49bb-b1c3-cda0cd9a95bb ro nomodeset console=ttyS0
+install=0
+1.2.2
+LISTEN 0      128                *:21118            *:*    u
+  ended None frames 3
+  manager windows: ['']
+  picture 1.2.2-nms2-cm1 1920x1080 21404 colours mean=0.276598 frames 3
+  ended None frames 3
+  manager windows: ['']
+  picture 1.2.2-nms2-cm2 1920x1080 21544 colours mean=0.276592 frames 3
+  ended None frames 2
+  manager windows: ['']
+  picture 1.2.2-nms2-cm3 1920x1080 20833 colours mean=0.276478 frames 2
+manager crashes: 3
+[2026-12-29 03:08:08.362053 +00:00] ERROR [libs/hbb_common/src/platform/mod.rs:50] Got signal 11 and exit. stack:
+__strlen_evex
+fl_method_call_respond
+_ZL14method_call_cbP16_FlMethodChannelP13_FlMethodCallPv
+################ nightly, nomodeset
+install=0
+1.5.5
+LISTEN 0      128                *:21118            *:*    u
+  ended None frames 50
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '14341 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-nms2-cm1 1920x1080 23522 colours mean=0.277976 frames 50
+  ended None frames 51
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '14748 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-nms2-cm2 1920x1080 23004 colours mean=0.277935 frames 51
+  ended None frames 53
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '15137 /usr/share/rustdesk/rustdesk --cm', '']
+  picture nightly-nms2-cm3 1920x1080 23229 colours mean=0.277932 frames 53
+manager crashes: 0
+done
+BOOT_IMAGE=/boot/vmlinuz-5.15.0-208-generic root=UUID=b0119336-943d-49bb-b1c3-cda0cd9a95bb ro console=tty1 console=ttyS0
+by-path
+card0
+Type=x11
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+################ 1.2.2, normal boot, X11
+install=0
+1.2.2
+LISTEN 0      128                *:21118            *:*    u
+  ended None frames 8
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '3232 sudo XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/lib/r', '3235 /usr/lib/rustdesk/rustdesk --cm', '']
+  picture 1.2.2-kms2-cm1 1280x800 20912 colours mean=0.284132 frames 8
+  ended None frames 7
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '4735 sudo XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/lib/r', '4738 /usr/lib/rustdesk/rustdesk --cm', '']
+  picture 1.2.2-kms2-cm2 1280x800 20830 colours mean=0.284121 frames 7
+  ended None frames 9
+  manager windows: ['e2eprobe - RustDesk   Geometry: 300x490', '6224 sudo XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/lib/r', '6227 /usr/lib/rustdesk/rustdesk --cm', '']
+  picture 1.2.2-kms2-cm3 1280x800 20307 colours mean=0.284139 frames 9
+manager crashes: 0
+exit=0 03:13:18
