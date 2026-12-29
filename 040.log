@@ -1,0 +1,145 @@
+14bf556eca9ab0e6af62766e37d1d951b599757d4057ce26ea16a251bc251d54  pkg/1.2.0.deb
+
+################ 1.2.0
+install=0
+# the service alone
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 15457 0.00 0.10 0.00 0.00 0.10 - /usr/bin/rustdesk --service
+root       15457 /usr/bin/rustdesk --service
+  windows: 0
+# the window opened
+screen 1.2.0-5473-open: 1280x800 2052 colours mean=0.596389
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 15457 0.00 0.10 0.00 0.00 0.10 - /usr/bin/rustdesk --service
+ 1000 16540 3.90 0.90 0.00 0.10 4.80 - rustdesk
+root       15457 /usr/bin/rustdesk --service
+alice      16540 rustdesk
+  windows: 1
+# the window closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 15457 0.00 0.10 0.00 0.00 0.10 - /usr/bin/rustdesk --service
+ 0 18528 0.20 0.30 0.00 0.00 0.50 - /usr/lib/rustdesk/rustdesk --server
+root       15457 /usr/bin/rustdesk --service
+root       18528 /usr/lib/rustdesk/rustdesk --server
+  windows: 0
+# opened again
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 18528 0.20 0.20 0.00 0.00 0.40 - /usr/lib/rustdesk/rustdesk --server
+ 1000 18824 3.70 0.90 0.00 0.00 4.60 - rustdesk
+root       15457 /usr/bin/rustdesk --service
+root       18528 /usr/lib/rustdesk/rustdesk --server
+alice      18824 rustdesk
+  windows: 1
+# started once more while it is open
+screen 1.2.0-5473-again: 1280x800 2106 colours mean=0.595334
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 15457 0.10 0.10 0.00 0.00 0.20 - /usr/bin/rustdesk --service
+ 0 18528 0.20 0.40 0.00 0.00 0.60 - /usr/lib/rustdesk/rustdesk --server
+ 1000 18824 3.60 0.90 0.00 0.00 4.50 - rustdesk
+ 1000 19240 3.80 0.70 0.00 0.00 4.50 - rustdesk
+root       15457 /usr/bin/rustdesk --service
+root       18528 /usr/lib/rustdesk/rustdesk --server
+alice      18824 rustdesk
+alice      19240 rustdesk
+  windows: 2
+# all closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 15457 0.00 0.10 0.00 0.00 0.10 - /usr/bin/rustdesk --service
+ 0 18528 0.20 0.30 0.00 0.00 0.50 - /usr/lib/rustdesk/rustdesk --server
+root       15457 /usr/bin/rustdesk --service
+root       18528 /usr/lib/rustdesk/rustdesk --server
+  windows: 0
+# without the service, two starts, then closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 1000 20056 4.20 0.80 0.00 0.00 5.00 - rustdesk
+ 1000 20231 3.80 0.70 0.00 0.00 4.50 - rustdesk
+alice      20056 rustdesk
+alice      20231 rustdesk
+  windows: 2
+# closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+  windows: 0
+
+################ nightly
+install=0
+# the service alone
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 21353 0.10 0.30 0.00 0.00 0.40 - /usr/bin/rustdesk --service
+ 1000 21390 0.50 0.40 0.00 0.00 0.90 - /usr/share/rustdesk/rustdesk --server
+ 1000 21397 0.10 0.10 0.00 0.00 0.20 - /usr/share/rustdesk/rustdesk --tray
+root       21353 /usr/bin/rustdesk --service
+root       21389 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --serv
+alice      21390 /usr/share/rustdesk/rustdesk --server
+alice      21397 /usr/share/rustdesk/rustdesk --tray
+  windows: 0
+# the window opened
+screen nightly-5473-open: 1280x800 2144 colours mean=0.598507
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 21353 0.00 0.30 0.00 0.00 0.30 - /usr/bin/rustdesk --service
+ 1000 21390 0.50 0.40 0.00 0.00 0.90 - /usr/share/rustdesk/rustdesk --server
+ 1000 21397 0.10 0.00 0.00 0.00 0.10 - /usr/share/rustdesk/rustdesk --tray
+ 1000 21691 0.20 0.30 0.00 0.00 0.50 - rustdesk
+root       21353 /usr/bin/rustdesk --service
+root       21389 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --serv
+alice      21390 /usr/share/rustdesk/rustdesk --server
+alice      21397 /usr/share/rustdesk/rustdesk --tray
+alice      21691 rustdesk
+  windows: 1
+# the window closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 21353 0.00 0.20 0.00 0.00 0.20 - /usr/bin/rustdesk --service
+ 1000 21390 0.50 0.40 0.00 0.00 0.90 - /usr/share/rustdesk/rustdesk --server
+ 1000 21397 0.10 0.00 0.00 0.00 0.10 - /usr/share/rustdesk/rustdesk --tray
+root       21353 /usr/bin/rustdesk --service
+root       21389 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --serv
+alice      21390 /usr/share/rustdesk/rustdesk --server
+alice      21397 /usr/share/rustdesk/rustdesk --tray
+  windows: 0
+# opened again
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 21353 0.00 0.20 0.00 0.00 0.20 - /usr/bin/rustdesk --service
+ 1000 21390 0.50 0.40 0.00 0.00 0.90 - /usr/share/rustdesk/rustdesk --server
+ 1000 21397 0.10 0.00 0.00 0.00 0.10 - /usr/share/rustdesk/rustdesk --tray
+ 1000 22215 0.20 0.30 0.00 0.10 0.50 - rustdesk
+root       21353 /usr/bin/rustdesk --service
+root       21389 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --serv
+alice      21390 /usr/share/rustdesk/rustdesk --server
+alice      21397 /usr/share/rustdesk/rustdesk --tray
+alice      22215 rustdesk
+  windows: 1
+# started once more while it is open
+screen nightly-5473-again: 1280x800 2124 colours mean=0.598207
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 21353 0.10 0.30 0.00 0.00 0.40 - /usr/bin/rustdesk --service
+ 1000 21390 0.40 0.40 0.00 0.00 0.80 - /usr/share/rustdesk/rustdesk --server
+ 1000 21397 0.10 0.10 0.00 0.00 0.20 - /usr/share/rustdesk/rustdesk --tray
+ 1000 22215 0.20 0.20 0.00 0.00 0.40 - rustdesk
+ 1000 22516 0.10 0.30 0.00 0.00 0.40 - rustdesk
+root       21353 /usr/bin/rustdesk --service
+root       21389 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --serv
+alice      21390 /usr/share/rustdesk/rustdesk --server
+alice      21397 /usr/share/rustdesk/rustdesk --tray
+alice      22215 rustdesk
+alice      22516 rustdesk
+  windows: 2
+# all closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 0 21353 0.10 0.30 0.00 0.00 0.40 - /usr/bin/rustdesk --service
+ 1000 21390 0.40 0.50 0.00 0.00 0.90 - /usr/share/rustdesk/rustdesk --server
+ 1000 21397 0.10 0.10 0.00 0.00 0.20 - /usr/share/rustdesk/rustdesk --tray
+root       21353 /usr/bin/rustdesk --service
+root       21389 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --serv
+alice      21390 /usr/share/rustdesk/rustdesk --server
+alice      21397 /usr/share/rustdesk/rustdesk --tray
+  windows: 0
+# without the service, two starts, then closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+ 1000 23113 0.70 0.70 0.00 0.00 1.40 - rustdesk
+ 1000 23268 0.20 0.30 0.00 0.00 0.50 - rustdesk
+alice      23113 rustdesk
+alice      23268 rustdesk
+  windows: 2
+# closed
+ UID PID %usr %system %guest %wait %CPU CPU Command
+  windows: 0
+exit=0 02:54:00
